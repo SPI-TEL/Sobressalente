@@ -40,7 +40,7 @@
       <div class="ml-auto flex items-center justify-end gap-2.5 no-print">
         <div class="text-right border-r border-slate-700 pr-3">
           <div class="text-[9px] uppercase tracking-wider text-slate-400">Última Sincronização</div>
-          <div id="lastSyncTime" class="text-xs font-bold text-emerald-400">Carregando base...</div>
+          <div id="lastSyncTime" class="text-xs font-bold text-emerald-400">Sincronizando...</div>
         </div>
 
         <button onclick="sincronizarGoogleSheets()" id="btnSync" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
@@ -65,7 +65,7 @@
         <span>📊</span> Índice & Participação (Mês Atual)
       </button>
       <button id="tabAnalitico" onclick="alternarAba('analitico')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 transition">
-        <span>🔍</span> Causa de Perda & Tabela de Faixas (Analítico)
+        <span>🔍</span> Pendentes, Ofensores & Régua (Analítico)
       </button>
     </div>
   </div>
@@ -76,10 +76,11 @@
     <div class="bg-white px-4 py-3 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
       <div class="flex flex-wrap items-center gap-4">
         <div>
-          <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Mês de Referência</label>
-          <select id="filtroMes" onchange="atualizarDashboard()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="2026-12">Dezembro / 2026 (Ref. 2026-12)</option>
-            <option value="2026-06">Junho / 2026 (Avaliação 06/2026)</option>
+          <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Período / Mês de Referência</label>
+          <select id="filtroMes" onchange="reprocessarBase()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="TODOS">Base Completa (Aba Controle)</option>
+            <option value="12/2026">Dezembro / 2026 (12/2026)</option>
+            <option value="11/2026">Novembro / 2026 (11/2026)</option>
           </select>
         </div>
 
@@ -244,93 +245,94 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- ABA 2: ANALÍTICO (PENDENTES DE ABERTURA ACIMA + OFENSORES ABAIXO)     -->
+    <!-- ABA 2: ANALÍTICO                                                      -->
+    <!-- Linha 1: Card Pendentes de Abertura EXPANDIDO (12 colunas)            -->
+    <!-- Linha 2: Régua de Pontuação (Esquerda) + Ofensores (Direita)          -->
     <!-- ===================================================================== -->
     <div id="viewAnalitico" class="hidden space-y-4">
+
+      <!-- LINHA 1: CARD EXPANDIDO DE SOLICITAÇÕES PENDENTES DE ABERTURA DE COLETA -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-amber-600 text-white px-5 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span>⏳</span>
+            <h3 class="text-xs font-bold uppercase tracking-wide">Solicitações Pendentes de Abertura de Coleta (Coleta Aberta? = NÃO)</h3>
+          </div>
+          <span id="badgeQtdPendentes" class="text-[11px] bg-amber-900/70 px-3 py-0.5 rounded-full font-bold">0 registros</span>
+        </div>
+        <div class="overflow-x-auto max-h-[420px]">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-100 font-bold text-slate-600 border-b sticky top-0 z-10">
+              <tr>
+                <th class="py-2.5 px-3">ID Requisição</th>
+                <th class="py-2.5 px-3">Solicitante</th>
+                <th class="py-2.5 px-3">GMO / DDD</th>
+                <th class="py-2.5 px-3">Coordenador</th>
+                <th class="py-2.5 px-3">Cód. SAP</th>
+                <th class="py-2.5 px-3">Equipamento</th>
+                <th class="py-2.5 px-3 text-center">Qtd</th>
+                <th class="py-2.5 px-3 text-center">Data Abertura</th>
+                <th class="py-2.5 px-3 text-center">Data Limite</th>
+                <th class="py-2.5 px-3 text-center">Dias Rest.</th>
+                <th class="py-2.5 px-3 text-center">Situação</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyPendentes" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- LINHA 2: RÉGUA DE PONTUAÇÃO AO LADO DOS OFENSORES -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        
-        <!-- Coluna Esquerda (3 cols): Régua de Pontuação -->
-        <div class="lg:col-span-3 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+
+        <!-- Esquerda (4 cols): Régua de Pontuação -->
+        <div class="lg:col-span-4 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="bg-[#0b132b] text-white px-4 py-2.5">
             <h3 class="text-xs font-bold uppercase">Régua de Pontuação (Q_Dev_Sobres)</h3>
           </div>
           <table class="w-full text-xs text-center">
             <thead class="bg-slate-100 font-bold text-slate-600 border-b">
               <tr>
-                <th class="py-2 px-2">Faixa de Índice (%)</th>
-                <th class="py-2 px-2">Pontos</th>
-                <th class="py-2 px-2">Fator (3%)</th>
+                <th class="py-2 px-3">Faixa de Índice (%)</th>
+                <th class="py-2 px-3">Pontuação</th>
+                <th class="py-2 px-3">Fator (Peso 3%)</th>
               </tr>
             </thead>
             <tbody id="tbodyRegua" class="divide-y divide-slate-200 font-semibold"></tbody>
           </table>
         </div>
 
-        <!-- Coluna Direita (9 cols): Card Pendentes de Abertura (Cima) + Card Ofensores (Baixo) -->
-        <div class="lg:col-span-9 space-y-4">
-
-          <!-- CARD 1: SOLICITAÇÕES PENDENTES DE ABERTURA DE COLETA -->
-          <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-            <div class="bg-amber-600 text-white px-4 py-2.5 flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span>⏳</span>
-                <h3 class="text-xs font-bold uppercase tracking-wide">Solicitações Pendentes de Abertura de Coleta</h3>
-              </div>
-              <span id="badgeQtdPendentes" class="text-[11px] bg-amber-800/80 px-2.5 py-0.5 rounded font-bold">0 registros</span>
+        <!-- Direita (8 cols): Card Ofensores / Solicitações Fora do Prazo -->
+        <div class="lg:col-span-8 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-rose-900 text-white px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span>🚨</span>
+              <h3 class="text-xs font-bold uppercase tracking-wide">Ofensores / Solicitações Fora do Prazo de Coleta</h3>
             </div>
-            <div class="overflow-x-auto max-h-[380px]">
-              <table class="w-full text-xs text-left">
-                <thead class="bg-slate-100 font-bold text-slate-600 border-b sticky top-0">
-                  <tr>
-                    <th class="py-2.5 px-3">ID Requisição</th>
-                    <th class="py-2.5 px-3">Solicitante</th>
-                    <th class="py-2.5 px-3">GMO / DDD</th>
-                    <th class="py-2.5 px-3">Coordenador</th>
-                    <th class="py-2.5 px-3">Cód. SAP</th>
-                    <th class="py-2.5 px-3">Equipamento</th>
-                    <th class="py-2.5 px-3 text-center">Qtd</th>
-                    <th class="py-2.5 px-3 text-center">Data Limite</th>
-                    <th class="py-2.5 px-3 text-center">Dias Rest.</th>
-                    <th class="py-2.5 px-3 text-center">Situação</th>
-                  </tr>
-                </thead>
-                <tbody id="tbodyPendentes" class="divide-y divide-slate-200"></tbody>
-              </table>
-            </div>
+            <span id="badgeQtdOfensores" class="text-[11px] bg-rose-700 px-3 py-0.5 rounded-full font-bold">0 registros</span>
           </div>
-
-          <!-- CARD 2: OFENSORES / SOLICITAÇÕES FORA DO PRAZO -->
-          <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-            <div class="bg-rose-900 text-white px-4 py-2.5 flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span>🚨</span>
-                <h3 class="text-xs font-bold uppercase tracking-wide">Ofensores / Solicitações Fora do Prazo de Coleta</h3>
-              </div>
-              <span id="badgeQtdOfensores" class="text-[11px] bg-rose-700 px-2.5 py-0.5 rounded font-bold">0 registros</span>
-            </div>
-            <div class="overflow-x-auto max-h-[380px]">
-              <table class="w-full text-xs text-left">
-                <thead class="bg-slate-100 font-bold text-slate-600 border-b sticky top-0">
-                  <tr>
-                    <th class="py-2.5 px-3">ID Requisição</th>
-                    <th class="py-2.5 px-3">Solicitante</th>
-                    <th class="py-2.5 px-3">GMO / DDD</th>
-                    <th class="py-2.5 px-3">Coordenação</th>
-                    <th class="py-2.5 px-3">Cód. SAP</th>
-                    <th class="py-2.5 px-3">ID Coleta</th>
-                    <th class="py-2.5 px-3 text-center">Qtd</th>
-                    <th class="py-2.5 px-3 text-center">Data Limite</th>
-                    <th class="py-2.5 px-3 text-center">Situação</th>
-                  </tr>
-                </thead>
-                <tbody id="tbodyOfensores" class="divide-y divide-slate-200"></tbody>
-              </table>
-            </div>
+          <div class="overflow-x-auto max-h-[430px]">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 font-bold text-slate-600 border-b sticky top-0 z-10">
+                <tr>
+                  <th class="py-2.5 px-3">ID Requisição</th>
+                  <th class="py-2.5 px-3">Solicitante</th>
+                  <th class="py-2.5 px-3">GMO / DDD</th>
+                  <th class="py-2.5 px-3">Coordenação</th>
+                  <th class="py-2.5 px-3">Cód. SAP</th>
+                  <th class="py-2.5 px-3">ID Coleta</th>
+                  <th class="py-2.5 px-3 text-center">Qtd</th>
+                  <th class="py-2.5 px-3 text-center">Data Limite</th>
+                  <th class="py-2.5 px-3 text-center">Situação</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyOfensores" class="divide-y divide-slate-200"></tbody>
+            </table>
           </div>
-
         </div>
 
       </div>
+
     </div>
 
   </main>
@@ -354,18 +356,8 @@
       'DDD 17': 'Silvio Kowaski'
     };
 
-    // Estrutura base dos 8 DDDs individuais
-    let dadosDDD = [
-      { ddd: '12',       labelGrafico: 'DDD 12',   coord: 'DDD 12 - DDD 15', dentro: 0, fora: 0 },
-      { ddd: '15',       labelGrafico: 'DDD 15',   coord: 'DDD 12 - DDD 15', dentro: 0, fora: 0 },
-      { ddd: '14',       labelGrafico: 'DDD 14',   coord: 'DDD 14 - DDD 18', dentro: 0, fora: 0 },
-      { ddd: '18',       labelGrafico: 'DDD 18',   coord: 'DDD 14 - DDD 18', dentro: 0, fora: 0 },
-      { ddd: '16',       labelGrafico: 'DDD 16',   coord: 'DDD 16',          dentro: 0, fora: 0 },
-      { ddd: '17',       labelGrafico: 'DDD 17',   coord: 'DDD 17',          dentro: 0, fora: 0 },
-      { ddd: '[CAS] 19', labelGrafico: '19 - CAS', coord: 'DDD 19 - CAS',    dentro: 0, fora: 0 },
-      { ddd: '[PAA] 19', labelGrafico: '19 - PAA', coord: 'DDD 19 - PAA',    dentro: 0, fora: 0 }
-    ];
-
+    let rawRowsPlanilha = [];
+    let dadosDDD = [];
     let listaPendentes = [];
     let listaOfensores = [];
 
@@ -373,7 +365,7 @@
     let chartFinanceiro = null;
 
     // =========================================================================
-    // 2. FUNÇÕES DE CÁLCULO
+    // 2. FUNÇÕES DE CÁLCULO E SANITIZAÇÃO
     // =========================================================================
     function calcularPontuacao(indicePercentual) {
       if (indicePercentual >= 100) return 5;
@@ -401,18 +393,19 @@
       return valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
     }
 
-    function mapearChaveDDD(gmoRaw, coordRaw) {
+    function mapearChaveDDD(gmoRaw, drsRaw, coordRaw) {
       const gmo = (gmoRaw || '').toUpperCase();
+      const drs = (drsRaw || '').toUpperCase();
       const coord = (coordRaw || '').toUpperCase();
 
-      if (gmo.includes('TAUBAT') || gmo.includes('CAMPOS') || gmo.includes('CARAGUATATUBA')) return '12';
-      if (gmo.includes('SOROCABA') || gmo.includes('APIAI') || gmo.includes('APIAÍ')) return '15';
-      if (gmo.includes('BAURU') || gmo.includes('MARÍLIA') || gmo.includes('MARILIA') || gmo.includes('BOTUCATU') || gmo.includes('OURINHOS') || gmo.includes('ASSIS')) return '14';
+      if (gmo.includes('TAUBAT') || gmo.includes('CAMPOS') || gmo.includes('CARAGUATATUBA') || drs === 'TTE') return '12';
+      if (gmo.includes('SOROCABA') || gmo.includes('APIAI') || gmo.includes('APIAÍ') || drs === 'SOC') return '15';
+      if (gmo.includes('BAURU') || gmo.includes('MARÍLIA') || gmo.includes('MARILIA') || gmo.includes('BOTUCATU') || gmo.includes('OURINHOS') || gmo.includes('ASSIS') || drs === 'BRU') return '14';
       if (gmo.includes('ARAÇATUBA') || gmo.includes('ARACATUBA') || gmo.includes('PRUDENTE') || gmo.includes('ANDRADINA')) return '18';
       if (gmo.includes('RIBEIR') || gmo.includes('ARARAQUARA')) return '16';
-      if (gmo.includes('RIO PRETO') || gmo.includes('R PRETO') || gmo.includes('VOTUPORANGA')) return '17';
+      if (gmo.includes('RIO PRETO') || gmo.includes('R PRETO') || gmo.includes('VOTUPORANGA') || drs === 'SRR') return '17';
       if (gmo.includes('PIRACICABA') || gmo.includes('RIO CLARO') || coord.includes('MARCIO')) return '19-PAA';
-      if (gmo.includes('CAMPINAS') || gmo.includes('BOA VISTA') || gmo.includes('MOGI') || gmo.includes('AMPARO') || coord.includes('FABIO')) return '19-CAS';
+      if (gmo.includes('CAMPINAS') || gmo.includes('BOA VISTA') || gmo.includes('MOGI') || gmo.includes('AMPARO') || drs === 'CAS' || coord.includes('FABIO')) return '19-CAS';
       return '16';
     }
 
@@ -423,23 +416,17 @@
       const btn = document.getElementById('btnSync');
       btn.innerHTML = '<span>⏳</span> Sincronizando...';
 
-      // Adiciona timestamp para evitar cache do navegador ao atualizar
       const urlSemCache = SHEET_CSV_URL + '&t=' + new Date().getTime();
 
       Papa.parse(urlSemCache, {
         download: true,
         header: true,
-        skipEmptyLines: true,
+        skipEmptyLines: 'greedy',
         complete: function(results) {
           btn.innerHTML = '<span>🔄</span> Sincronizar';
-          const rows = results.data;
+          rawRowsPlanilha = results.data || [];
+          reprocessarBase();
 
-          if (!rows || !rows.length) {
-            alert('Nenhum registro encontrado na planilha.');
-            return;
-          }
-
-          processarLinhasControle(rows);
           const agora = new Date();
           document.getElementById('lastSyncTime').innerText =
             agora.toLocaleDateString('pt-BR') + ' ' + agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
@@ -447,12 +434,15 @@
         error: function(err) {
           btn.innerHTML = '<span>🔄</span> Sincronizar';
           console.error(err);
-          alert('Erro ao carregar dados do Google Sheets. Verifique sua conexão.');
+          alert('Erro ao carregar dados do Google Sheets.');
         }
       });
     }
 
-    function processarLinhasControle(rows) {
+    function reprocessarBase() {
+      const filtroMes = document.getElementById('filtroMes').value;
+
+      // Ordem exata igual às tabelas (12, 15, 14, 18, 16, 17, 19-CAS, 19-PAA)
       const mapaDDD = {
         '12':     { ddd: '12',       labelGrafico: 'DDD 12',   coord: 'DDD 12 - DDD 15', dentro: 0, fora: 0 },
         '15':     { ddd: '15',       labelGrafico: 'DDD 15',   coord: 'DDD 12 - DDD 15', dentro: 0, fora: 0 },
@@ -466,24 +456,39 @@
 
       const novosPendentes = [];
       const novosOfensores = [];
+      const idsProcessados = new Set();
 
-      rows.forEach(r => {
-        const idReq = (r['ID Requisição'] || '').trim();
-        if (!idReq) return;
+      rawRowsPlanilha.forEach(r => {
+        const idReq = String(r['ID Requisição'] || '').trim();
 
-        const sitPrazo = (r['Situação Prazo'] || '').trim().toUpperCase();
-        const coletaAberta = (r['Coleta Aberta?'] || '').trim().toUpperCase();
-        const qtd = Number(String(r['Qtd Solicitada'] || '1').replace(',', '.')) || 1;
-        const gmo = (r['GMO'] || '').trim();
-        const coordPlanilha = (r['Coordenador'] || '').trim();
-        const solicitante = (r['Solicitante'] || '-').trim();
-        const sap = (r['Cód. SAP'] || '-').trim();
-        const equip = (r['Equipamento'] || '-').trim();
-        const idColeta = (r['ID Coleta'] || '-').trim();
-        const dtLimite = (r['Data Limite'] || '-').trim();
-        const diasRest = (r['Dias Restantes'] || '-').trim();
+        // Blindagem 1: Ignora linhas quebradas onde ID Requisição não seja numérico válido
+        if (!/^\d{6,15}$/.test(idReq)) return;
 
-        const chave = mapearChaveDDD(gmo, coordPlanilha);
+        // Evita duplicidade caso haja linha repetida
+        if (idsProcessados.has(idReq)) return;
+        idsProcessados.add(idReq);
+
+        const dtAbertura = String(r['Data Abertura'] || '').trim();
+        if (filtroMes !== 'TODOS' && !dtAbertura.includes(filtroMes)) return;
+
+        const sitPrazo = String(r['Situação Prazo'] || '').trim().toUpperCase();
+        const coletaAberta = String(r['Coleta Aberta?'] || '').trim().toUpperCase();
+
+        // Blindagem 2: Sanitiza Qtd Solicitada para evitar somar números de série caso alguma coluna desalinhe
+        let qtdRaw = Number(String(r['Qtd Solicitada'] || '1').replace(',', '.'));
+        const qtd = (isNaN(qtdRaw) || qtdRaw <= 0 || qtdRaw > 500) ? 1 : qtdRaw;
+
+        const gmo = String(r['GMO'] || '').trim();
+        const drs = String(r['DRS Atender'] || '').trim();
+        const coordPlanilha = String(r['Coordenador'] || '').trim();
+        const solicitante = String(r['Solicitante'] || '-').trim();
+        const sap = String(r['Cód. SAP'] || '-').trim();
+        const equip = String(r['Equipamento'] || '-').trim();
+        const idColeta = String(r['ID Coleta'] || '-').trim();
+        const dtLimite = String(r['Data Limite'] || '-').trim();
+        const diasRest = String(r['Dias Restantes'] || '-').trim();
+
+        const chave = mapearChaveDDD(gmo, drs, coordPlanilha);
         const infoDDD = mapaDDD[chave];
 
         const isFora = sitPrazo.includes('FORA DO PRAZO');
@@ -505,6 +510,7 @@
             sap,
             equip,
             qtd,
+            dtAbertura,
             dtLimite,
             diasRest,
             situacao: sitPrazo || 'SEM COLETA'
@@ -806,12 +812,47 @@
     }
 
     // =========================================================================
-    // 6. ABA ANALÍTICA (PENDENTES DE ABERTURA ACIMA + OFENSORES ABAIXO)
+    // 6. ABA ANALÍTICA (PENDENTES EXPANDIDO + RÉGUA AO LADO DOS OFENSORES)
     // =========================================================================
     function renderizarAbaAnalitica() {
       const filtroDDD = document.getElementById('filtroCoord').value;
 
-      // 1. Régua de Pontuação
+      // 1. Card Expandido: Pendentes de Abertura de Coleta
+      const pendentesFiltrados = filtroDDD === 'TODOS'
+        ? listaPendentes
+        : listaPendentes.filter(p => p.ddd === filtroDDD);
+
+      document.getElementById('badgeQtdPendentes').innerText = `${pendentesFiltrados.length} registros`;
+      const tbodyPendentes = document.getElementById('tbodyPendentes');
+
+      if (pendentesFiltrados.length === 0) {
+        tbodyPendentes.innerHTML = `<tr><td colspan="11" class="py-6 text-center text-slate-400 font-medium">Nenhuma solicitação pendente de abertura de coleta para este filtro.</td></tr>`;
+      } else {
+        tbodyPendentes.innerHTML = pendentesFiltrados.map(p => {
+          const vencido = p.situacao.includes('FORA');
+          return `
+            <tr class="${vencido ? 'bg-rose-50/60' : 'hover:bg-amber-50/40'}">
+              <td class="py-2 px-3 font-bold text-slate-800">${p.id}</td>
+              <td class="py-2 px-3 text-slate-600 max-w-[180px] truncate" title="${p.solicitante}">${p.solicitante}</td>
+              <td class="py-2 px-3 font-medium">${p.gmo} <span class="text-[10px] text-slate-400">(${p.ddd})</span></td>
+              <td class="py-2 px-3 text-slate-600">${p.coordenador}</td>
+              <td class="py-2 px-3 font-mono text-slate-700">${p.sap}</td>
+              <td class="py-2 px-3 text-slate-600 max-w-[220px] truncate" title="${p.equip}">${p.equip}</td>
+              <td class="py-2 px-3 text-center font-bold">${p.qtd}</td>
+              <td class="py-2 px-3 text-center text-slate-600">${p.dtAbertura}</td>
+              <td class="py-2 px-3 text-center text-slate-600">${p.dtLimite}</td>
+              <td class="py-2 px-3 text-center font-bold ${vencido ? 'text-rose-600' : 'text-emerald-700'}">${p.diasRest}</td>
+              <td class="py-2 px-3 text-center">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${vencido ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">
+                  ${p.situacao}
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // 2. Régua de Pontuação (Esquerda)
       const faixas = [
         { desc: '% = 100%', pts: 5 },
         { desc: '99% <= % < 100%', pts: 0 },
@@ -829,47 +870,13 @@
 
       document.getElementById('tbodyRegua').innerHTML = faixas.map(f => `
         <tr class="${f.pts === 5 ? 'bg-emerald-50 text-emerald-800' : (f.pts < 0 ? 'bg-amber-50/40' : '')}">
-          <td class="py-1.5 px-2">${f.desc}</td>
-          <td class="py-1.5 px-2 font-bold ${f.pts < 0 ? 'text-rose-600' : 'text-emerald-700'}">${f.pts > 0 ? '+' : ''}${f.pts}</td>
-          <td class="py-1.5 px-2 text-slate-500">${(f.pts * 0.03).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}%</td>
+          <td class="py-1.5 px-3">${f.desc}</td>
+          <td class="py-1.5 px-3 font-bold ${f.pts < 0 ? 'text-rose-600' : 'text-emerald-700'}">${f.pts > 0 ? '+' : ''}${f.pts}</td>
+          <td class="py-1.5 px-3 text-slate-500">${(f.pts * 0.03).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}%</td>
         </tr>
       `).join('');
 
-      // 2. Card Pendentes de Abertura de Coleta
-      const pendentesFiltrados = filtroDDD === 'TODOS'
-        ? listaPendentes
-        : listaPendentes.filter(p => p.ddd === filtroDDD);
-
-      document.getElementById('badgeQtdPendentes').innerText = `${pendentesFiltrados.length} registros`;
-      const tbodyPendentes = document.getElementById('tbodyPendentes');
-
-      if (pendentesFiltrados.length === 0) {
-        tbodyPendentes.innerHTML = `<tr><td colspan="10" class="py-6 text-center text-slate-400 font-medium">Nenhuma solicitação pendente de abertura de coleta para este filtro.</td></tr>`;
-      } else {
-        tbodyPendentes.innerHTML = pendentesFiltrados.map(p => {
-          const vencido = p.situacao.includes('FORA');
-          return `
-            <tr class="${vencido ? 'bg-rose-50/60' : 'hover:bg-amber-50/40'}">
-              <td class="py-2 px-3 font-bold text-slate-800">${p.id}</td>
-              <td class="py-2 px-3 text-slate-600 max-w-[160px] truncate" title="${p.solicitante}">${p.solicitante}</td>
-              <td class="py-2 px-3 font-medium">${p.gmo} <span class="text-[10px] text-slate-400">(${p.ddd})</span></td>
-              <td class="py-2 px-3 text-slate-600">${p.coordenador}</td>
-              <td class="py-2 px-3 font-mono text-slate-700">${p.sap}</td>
-              <td class="py-2 px-3 text-slate-600 max-w-[180px] truncate" title="${p.equip}">${p.equip}</td>
-              <td class="py-2 px-3 text-center font-bold">${p.qtd}</td>
-              <td class="py-2 px-3 text-center text-slate-600">${p.dtLimite}</td>
-              <td class="py-2 px-3 text-center font-bold ${vencido ? 'text-rose-600' : 'text-emerald-700'}">${p.diasRest}</td>
-              <td class="py-2 px-3 text-center">
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${vencido ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">
-                  ${p.situacao}
-                </span>
-              </td>
-            </tr>
-          `;
-        }).join('');
-      }
-
-      // 3. Card Ofensores / Solicitações Fora do Prazo
+      // 3. Card Ofensores / Solicitações Fora do Prazo (Direita)
       const ofensoresFiltrados = filtroDDD === 'TODOS'
         ? listaOfensores
         : listaOfensores.filter(o => o.ddd === filtroDDD);
@@ -883,7 +890,7 @@
         tbodyOfensores.innerHTML = ofensoresFiltrados.map(o => `
           <tr class="hover:bg-rose-50/50">
             <td class="py-2 px-3 font-bold text-slate-800">${o.id}</td>
-            <td class="py-2 px-3 text-slate-600 max-w-[160px] truncate" title="${o.solicitante}">${o.solicitante}</td>
+            <td class="py-2 px-3 text-slate-600 max-w-[150px] truncate" title="${o.solicitante}">${o.solicitante}</td>
             <td class="py-2 px-3 font-medium">${o.gmo} <span class="text-[10px] text-slate-400">(${o.ddd})</span></td>
             <td class="py-2 px-3 font-semibold text-slate-700">${o.coord}</td>
             <td class="py-2 px-3 font-mono text-slate-700">${o.sap}</td>
@@ -935,9 +942,7 @@
       link.click();
     }
 
-    // Sincroniza automaticamente ao abrir a página
     window.onload = () => {
-      atualizarDashboard();
       sincronizarGoogleSheets();
     };
   </script>
