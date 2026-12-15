@@ -78,10 +78,9 @@
     <div class="bg-white px-4 py-3 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
       <div class="flex flex-wrap items-center gap-4">
         <div>
-          <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Escopo da Avaliação</label>
-          <select id="filtroEscopo" onchange="reprocessarBase()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="FINALIZADO">Avaliação Oficial (Solicitações Finalizadas)</option>
-            <option value="TODOS">Todas as Solicitações (Base Completa)</option>
+          <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Mês de Referência (Indicadores)</label>
+          <select id="filtroMes" onchange="reprocessarBase()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <!-- Preenchido automaticamente com o mês atual + meses disponíveis na base -->
           </select>
         </div>
 
@@ -103,8 +102,8 @@
 
       <!-- Pílulas de Regra -->
       <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300">✓ Escopo: Somente Finalizadas</span>
         <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">● Meta ≥ 99,00% (+5 pts se 100%)</span>
-        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">● Alerta 97,00% a 98,99%</span>
         <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">● Crítico &lt; 97,00% (Peso 3%)</span>
       </div>
     </div>
@@ -126,13 +125,13 @@
             <span id="kpiIndiceGeral" class="text-2xl font-extrabold text-rose-400">0,00%</span>
             <span id="kpiBadgeStatus" class="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/40">Abaixo da meta</span>
           </div>
-          <div class="text-[10px] text-slate-400">Indicador Q_Dev_Sobres • Avaliação Mês</div>
+          <div class="text-[10px] text-slate-400">Indicador Q_Dev_Sobres • Finalizadas no Mês</div>
         </div>
 
         <div class="bg-white px-4 py-3 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
           <span class="text-[10px] font-bold uppercase text-slate-400">TOTAL ENTREGUES</span>
           <div id="kpiTotalEntregues" class="text-2xl font-extrabold text-slate-900 my-0.5">0</div>
-          <div class="text-[10px] text-slate-500">Unidades no período</div>
+          <div class="text-[10px] text-slate-500">Unidades finalizadas</div>
         </div>
 
         <div class="bg-white px-4 py-3 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
@@ -167,7 +166,7 @@
           <div class="flex items-center justify-between mb-2">
             <div>
               <h2 class="text-sm font-bold text-slate-800">Índice Sobressalente por DDD (Meta 99%)</h2>
-              <p class="text-[11px] text-slate-500">Percentual de unidades com coleta aberta dentro do prazo</p>
+              <p class="text-[11px] text-slate-500">Percentual de unidades finalizadas com coleta aberta no prazo</p>
             </div>
             <span class="text-[11px] font-bold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-md border border-rose-200">Meta: 99,0%</span>
           </div>
@@ -251,33 +250,48 @@
     <!-- ===================================================================== -->
     <div id="viewAnalitico" class="hidden space-y-4">
 
-      <!-- LINHA 1: CARD EXPANDIDO DE SOLICITAÇÕES PENDENTES DE ABERTURA DE COLETA -->
+      <!-- LINHA 1: CARD EXPANDIDO DE SOLICITAÇÕES PENDENTES DE ABERTURA (SEM SCROLL HORIZONTAL + TOTALIZADORES) -->
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="bg-amber-600 text-white px-5 py-2.5 flex items-center justify-between">
+        <div class="bg-amber-600 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span>⏳</span>
-            <h3 class="text-xs font-bold uppercase tracking-wide">Solicitações Pendentes de Abertura de Coleta</h3>
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wide">Solicitações Pendentes de Abertura de Coleta</h3>
+              <span class="text-[10px] text-amber-100">Base completa de solicitações FINALIZADAS aguardando abertura de coleta</span>
+            </div>
           </div>
-          <div class="flex items-center gap-3">
-            <span class="text-[11px] text-amber-100 hidden sm:inline">Clique no título da coluna para ordenar</span>
-            <span id="badgeQtdPendentes" class="text-[11px] bg-amber-900/70 px-3 py-0.5 rounded-full font-bold">0 registros</span>
+
+          <!-- TOTALIZADORES DE PENDÊNCIAS -->
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+            <span id="badgeQtdPendentes" class="bg-amber-900/80 text-white px-2.5 py-1 rounded-md border border-amber-400/30">
+              Total Pendentes: 0
+            </span>
+            <span id="badgePendDentro" class="bg-emerald-700 text-white px-2.5 py-1 rounded-md border border-emerald-400/30">
+              Dentro do Prazo: 0
+            </span>
+            <span id="badgePendAlerta2d" class="bg-yellow-400 text-slate-950 px-2.5 py-1 rounded-md shadow-sm">
+              ⚠️ Vence ≤ 2 dias: 0
+            </span>
+            <span id="badgePendFora" class="bg-rose-700 text-white px-2.5 py-1 rounded-md border border-rose-400/30">
+              Fora do Prazo: 0
+            </span>
           </div>
         </div>
-        <div class="overflow-x-auto max-h-[440px]">
-          <table id="tabelaPendentes" class="w-full text-xs text-left">
+
+        <div class="max-h-[440px] overflow-y-auto">
+          <table id="tabelaPendentes" class="w-full text-[11px] text-left table-fixed">
             <thead class="bg-slate-100 font-bold text-slate-600 border-b sticky top-0 z-10">
               <tr>
-                <th class="py-2.5 px-3 whitespace-nowrap sortable" onclick="ordenarTabela('tabelaPendentes', 0, 'num')">ID Requisição <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-3 whitespace-nowrap sortable" onclick="ordenarTabela('tabelaPendentes', 1, 'text')">Solicitante <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-3 whitespace-nowrap sortable" onclick="ordenarTabela('tabelaPendentes', 2, 'text')">GMO / DDD <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-3 whitespace-nowrap sortable" onclick="ordenarTabela('tabelaPendentes', 3, 'text')">Coordenador <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-3 whitespace-nowrap sortable" onclick="ordenarTabela('tabelaPendentes', 4, 'text')">Cód. SAP <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-3 sortable" onclick="ordenarTabela('tabelaPendentes', 5, 'text')">Equipamento <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-3 text-center whitespace-nowrap sortable" onclick="ordenarTabela('tabelaPendentes', 6, 'num')">Qtd <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-3 text-center whitespace-nowrap sortable" onclick="ordenarTabela('tabelaPendentes', 7, 'date')">Data Abertura <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-3 text-center whitespace-nowrap sortable" onclick="ordenarTabela('tabelaPendentes', 8, 'date')">Data Limite <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-3 text-center whitespace-nowrap sortable" onclick="ordenarTabela('tabelaPendentes', 9, 'num')">Dias Rest. <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-3 text-center whitespace-nowrap sortable" onclick="ordenarTabela('tabelaPendentes', 10, 'text')">Situação <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2.5 px-2.5 w-[10%] sortable" onclick="ordenarTabela('tabelaPendentes', 0, 'num')">ID Req. <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2.5 px-2 w-[16%] sortable" onclick="ordenarTabela('tabelaPendentes', 1, 'text')">GMO / DDD <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2.5 px-2 w-[12%] sortable" onclick="ordenarTabela('tabelaPendentes', 2, 'text')">Coordenador <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2.5 px-2 w-[9%] sortable" onclick="ordenarTabela('tabelaPendentes', 3, 'text')">Cód. SAP <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2.5 px-2 w-[17%] sortable" onclick="ordenarTabela('tabelaPendentes', 4, 'text')">Equipamento <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2.5 px-1.5 w-[5%] text-center sortable" onclick="ordenarTabela('tabelaPendentes', 5, 'num')">Qtd <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2.5 px-2 w-[9%] text-center sortable" onclick="ordenarTabela('tabelaPendentes', 6, 'date')">Abertura <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2.5 px-2 w-[8%] text-center sortable" onclick="ordenarTabela('tabelaPendentes', 7, 'date')">Limite <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2.5 px-1.5 w-[6%] text-center sortable" onclick="ordenarTabela('tabelaPendentes', 8, 'num')">Dias <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2.5 px-2 w-[8%] text-center sortable" onclick="ordenarTabela('tabelaPendentes', 9, 'text')">Situação <span class="sort-icon text-slate-400">⇅</span></th>
               </tr>
             </thead>
             <tbody id="tbodyPendentes" class="divide-y divide-slate-200"></tbody>
@@ -310,7 +324,7 @@
           <div class="bg-rose-900 text-white px-4 py-2.5 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span>🚨</span>
-              <h3 class="text-xs font-bold uppercase tracking-wide">Ofensores / Solicitações Fora do Prazo de Coleta</h3>
+              <h3 class="text-xs font-bold uppercase tracking-wide">Ofensores / Solicitações Fora do Prazo (Mês Selecionado)</h3>
             </div>
             <span id="badgeQtdOfensores" class="text-[11px] bg-rose-700 px-3 py-0.5 rounded-full font-bold">0 registros</span>
           </div>
@@ -319,14 +333,13 @@
               <thead class="bg-slate-100 font-bold text-slate-600 border-b sticky top-0 z-10">
                 <tr>
                   <th class="py-2.5 px-3 whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 0, 'num')">ID Requisição <span class="sort-icon text-slate-400">⇅</span></th>
-                  <th class="py-2.5 px-3 whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 1, 'text')">Solicitante <span class="sort-icon text-slate-400">⇅</span></th>
-                  <th class="py-2.5 px-3 whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 2, 'text')">GMO / DDD <span class="sort-icon text-slate-400">⇅</span></th>
-                  <th class="py-2.5 px-3 whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 3, 'text')">Coordenação <span class="sort-icon text-slate-400">⇅</span></th>
-                  <th class="py-2.5 px-3 whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 4, 'text')">Cód. SAP <span class="sort-icon text-slate-400">⇅</span></th>
-                  <th class="py-2.5 px-3 whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 5, 'text')">ID Coleta <span class="sort-icon text-slate-400">⇅</span></th>
-                  <th class="py-2.5 px-3 text-center whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 6, 'num')">Qtd <span class="sort-icon text-slate-400">⇅</span></th>
-                  <th class="py-2.5 px-3 text-center whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 7, 'date')">Data Limite <span class="sort-icon text-slate-400">⇅</span></th>
-                  <th class="py-2.5 px-3 text-center whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 8, 'text')">Situação <span class="sort-icon text-slate-400">⇅</span></th>
+                  <th class="py-2.5 px-3 whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 1, 'text')">GMO / DDD <span class="sort-icon text-slate-400">⇅</span></th>
+                  <th class="py-2.5 px-3 whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 2, 'text')">Coordenação <span class="sort-icon text-slate-400">⇅</span></th>
+                  <th class="py-2.5 px-3 whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 3, 'text')">Cód. SAP <span class="sort-icon text-slate-400">⇅</span></th>
+                  <th class="py-2.5 px-3 whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 4, 'text')">ID Coleta <span class="sort-icon text-slate-400">⇅</span></th>
+                  <th class="py-2.5 px-3 text-center whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 5, 'num')">Qtd <span class="sort-icon text-slate-400">⇅</span></th>
+                  <th class="py-2.5 px-3 text-center whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 6, 'date')">Data Limite <span class="sort-icon text-slate-400">⇅</span></th>
+                  <th class="py-2.5 px-3 text-center whitespace-nowrap sortable" onclick="ordenarTabela('tabelaOfensores', 7, 'text')">Situação <span class="sort-icon text-slate-400">⇅</span></th>
                 </tr>
               </thead>
               <tbody id="tbodyOfensores" class="divide-y divide-slate-200"></tbody>
@@ -359,6 +372,12 @@
       'DDD 17': 'Silvio Kowaski'
     };
 
+    const NOMES_MESES = {
+      '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
+      '05': 'Maio', '06': 'Junho', '07': 'Julho', '08': 'Agosto',
+      '09': 'Setembro', '10': 'Outubro', '11': 'Novembro', '12': 'Dezembro'
+    };
+
     let rawRowsPlanilha = [];
     let dadosDDD = [];
     let listaPendentes = [];
@@ -369,8 +388,50 @@
     let chartFinanceiro = null;
 
     // =========================================================================
-    // 2. FUNÇÕES DE CÁLCULO E ORDENAÇÃO
+    // 2. FUNÇÕES AUXILIARES (MÊS ATUAL, PONTUAÇÃO E ORDENAÇÃO)
     // =========================================================================
+    function getMesAnoAtual() {
+      const hoje = new Date();
+      const mm = String(hoje.getMonth() + 1).padStart(2, '0');
+      const yyyy = hoje.getFullYear();
+      return `${mm}/${yyyy}`;
+    }
+
+    function popularFiltroMeses(rows) {
+      const select = document.getElementById('filtroMes');
+      const mesAtual = getMesAnoAtual();
+      const valorAnterior = select.value;
+
+      const mesesSet = new Set([mesAtual]);
+      rows.forEach(r => {
+        const dtStr = String(r['Data Abertura'] || '').trim();
+        const match = dtStr.match(/^\d{2}\/(\d{2})\/(\d{4})/);
+        if (match) {
+          mesesSet.add(`${match[1]}/${match[2]}`);
+        }
+      });
+
+      // Ordena do mais recente para o mais antigo
+      const mesesOrdenados = Array.from(mesesSet).sort((a, b) => {
+        const [mA, yA] = a.split('/').map(Number);
+        const [mB, yB] = b.split('/').map(Number);
+        return (yB * 12 + mB) - (yA * 12 + mA);
+      });
+
+      select.innerHTML = mesesOrdenados.map(m => {
+        const [mm, yyyy] = m.split('/');
+        const label = `${NOMES_MESES[mm] || mm} / ${yyyy} (${m})`;
+        return `<option value="${m}">${label}</option>`;
+      }).join('') + `<option value="TODOS">Todos os Meses (Acumulado)</option>`;
+
+      // Seleciona sempre o mês atual no primeiro carregamento, ou mantém seleção do usuário
+      if (valorAnterior && Array.from(select.options).some(o => o.value === valorAnterior)) {
+        select.value = valorAnterior;
+      } else {
+        select.value = mesAtual;
+      }
+    }
+
     function calcularPontuacao(indicePercentual) {
       if (indicePercentual >= 100) return 5;
       if (indicePercentual >= 99) return 0;
@@ -474,6 +535,7 @@
         complete: function(results) {
           btn.innerHTML = '<span>🔄</span> Sincronizar';
           rawRowsPlanilha = results.data || [];
+          popularFiltroMeses(rawRowsPlanilha);
           reprocessarBase();
 
           const agora = new Date();
@@ -489,7 +551,7 @@
     }
 
     function reprocessarBase() {
-      const filtroEscopo = document.getElementById('filtroEscopo').value;
+      const filtroMes = document.getElementById('filtroMes').value;
 
       const mapaDDD = {
         '12':     { ddd: '12',       labelGrafico: 'DDD 12',   coord: 'DDD 12 - DDD 15', dentro: 0, fora: 0 },
@@ -512,34 +574,37 @@
         if (idsProcessados.has(idReq)) return;
         idsProcessados.add(idReq);
 
+        // REGRA 1: Somente solicitações com Status = FINALIZADO são de nossa responsabilidade
+        const statusSol = String(r['Status Solicitação'] || r['Status'] || '').trim().toUpperCase();
+        if (statusSol && statusSol !== 'FINALIZADO') {
+          return;
+        }
+
         const sitPrazo = String(r['Situação Prazo'] || '').trim().toUpperCase();
         const coletaAberta = String(r['Coleta Aberta?'] || '').trim().toUpperCase();
-        const statusSol = String(r['Status Solicitação'] || r['Status'] || '').trim().toUpperCase();
 
-        // Quantidade Atender (conforme aba Avaliacao da planilha original)
         let qtdRaw = Number(String(r['Qtd Atender'] || r['Qtd Solicitada'] || '1').replace(',', '.'));
         const qtd = (isNaN(qtdRaw) || qtdRaw <= 0 || qtdRaw > 500) ? 1 : qtdRaw;
 
         const gmo = String(r['GMO'] || '').trim();
         const drs = String(r['DRS Atender'] || '').trim();
         const coordPlanilha = String(r['Coordenador'] || '').trim();
-        const solicitante = String(r['Solicitante'] || '-').trim();
         const sap = String(r['Cód. SAP'] || '-').trim();
         const equip = String(r['Equipamento'] || '-').trim();
         const idColeta = String(r['ID Coleta'] || '-').trim();
         const dtAbertura = String(r['Data Abertura'] || '-').trim();
         const dtLimite = String(r['Data Limite'] || '-').trim();
-        const diasRest = String(r['Dias Restantes'] || '-').trim();
+        const diasRestStr = String(r['Dias Restantes'] || '0').trim();
+        const diasRestNum = parseFloat(diasRestStr.replace(',', '.')) || 0;
 
         const chave = mapearChaveDDD(gmo, drs, coordPlanilha);
         const infoDDD = mapaDDD[chave];
         const isFora = sitPrazo.includes('FORA DO PRAZO');
 
-        // 1. Pendentes de Abertura de Coleta (sempre mostra todas pendentes de coleta na aba analítica)
+        // REGRA 2: Na listagem de pendentes deixar TUDO (todos os meses, desde que FINALIZADO e Coleta Aberta? = NÃO)
         if (coletaAberta === 'NÃO' || coletaAberta === 'NAO') {
           novosPendentes.push({
             id: idReq,
-            solicitante,
             gmo,
             ddd: infoDDD.ddd,
             coord: infoDDD.coord,
@@ -549,13 +614,15 @@
             qtd,
             dtAbertura,
             dtLimite,
-            diasRest,
+            diasRestStr,
+            diasRestNum,
+            isFora,
             situacao: sitPrazo || 'SEM COLETA'
           });
         }
 
-        // 2. Filtro de Escopo para Avaliação Oficial (FINALIZADO vs TODOS)
-        if (filtroEscopo === 'FINALIZADO' && statusSol && statusSol !== 'FINALIZADO') {
+        // REGRA 3: Aplicar filtro de Mês de Referência nos indicadores, gráficos e ofensores do mês
+        if (filtroMes !== 'TODOS' && !dtAbertura.includes(filtroMes)) {
           return;
         }
 
@@ -563,7 +630,6 @@
           infoDDD.fora += qtd;
           novosOfensores.push({
             id: idReq,
-            solicitante,
             gmo,
             ddd: infoDDD.ddd,
             coord: infoDDD.coord,
@@ -590,7 +656,6 @@
     function atualizarDashboard() {
       const filtroDDD = document.getElementById('filtroCoord').value;
 
-      // 1. Métricas por Coordenação e Consolidado Geral (base para rateio financeiro)
       const ordemCoords = ['DDD 19 - CAS', 'DDD 14 - DDD 18', 'DDD 16', 'DDD 12 - DDD 15', 'DDD 19 - PAA', 'DDD 17'];
       const resumoCoordsBase = ordemCoords.map(c => {
         const itens = dadosDDD.filter(d => d.coord === c);
@@ -609,14 +674,12 @@
       const ptsG = calcularPontuacao(indG);
       const impG = ptsG < 0 ? BASE_CONTRATO * PESO_CONTRATO * (ptsG / 100) : 0;
 
-      // Rateio proporcional por quantidade Fora do Prazo (fórmula exata da aba Participacao da planilha)
       const resumoCoords = resumoCoordsBase.map(r => {
         const participacao = totF > 0 ? (r.fora / totF) : 0;
         const valorImpacto = participacao * impG;
         return { ...r, participacao, valorImpacto };
       });
 
-      // Métricas por DDD individual com rateio proporcional
       const dddsCalculados = dadosDDD.map(d => {
         const total = d.dentro + d.fora;
         const indice = total > 0 ? (d.dentro / total) * 100 : 100;
@@ -630,7 +693,7 @@
         ? dddsCalculados
         : dddsCalculados.filter(d => d.ddd === filtroDDD);
 
-      // KPIs Superiores (refletem filtro selecionado)
+      // KPIs Superiores
       const kpiDentro = dddsFiltrados.reduce((acc, r) => acc + r.dentro, 0);
       const kpiFora = dddsFiltrados.reduce((acc, r) => acc + r.fora, 0);
       const kpiTotal = kpiDentro + kpiFora;
@@ -864,7 +927,7 @@
     }
 
     // =========================================================================
-    // 6. ABA ANALÍTICA
+    // 6. ABA ANALÍTICA (TOTALIZADORES + LISTAGEM SEM SCROLL HORIZONTAL)
     // =========================================================================
     function renderizarAbaAnalitica() {
       const filtroDDD = document.getElementById('filtroCoord').value;
@@ -873,28 +936,42 @@
         ? listaPendentes
         : listaPendentes.filter(p => p.ddd === filtroDDD);
 
-      document.getElementById('badgeQtdPendentes').innerText = `${pendentesFiltrados.length} registros`;
+      // Cálculo dos Totalizadores de Pendências
+      const qtdTotalPend = pendentesFiltrados.length;
+      const qtdForaPend = pendentesFiltrados.filter(p => p.isFora).length;
+      const qtdDentroPend = qtdTotalPend - qtdForaPend;
+      const qtdAlerta2d = pendentesFiltrados.filter(p => !p.isFora && p.diasRestNum >= 0 && p.diasRestNum <= 2).length;
+
+      document.getElementById('badgeQtdPendentes').innerText = `Total Pendentes: ${qtdTotalPend}`;
+      document.getElementById('badgePendDentro').innerText = `Dentro do Prazo: ${qtdDentroPend}`;
+      document.getElementById('badgePendAlerta2d').innerText = `⚠️ Vence ≤ 2 dias: ${qtdAlerta2d}`;
+      document.getElementById('badgePendFora').innerText = `Fora do Prazo: ${qtdForaPend}`;
+
       const tbodyPendentes = document.getElementById('tbodyPendentes');
 
       if (pendentesFiltrados.length === 0) {
-        tbodyPendentes.innerHTML = `<tr><td colspan="11" class="py-6 text-center text-slate-400 font-medium">Nenhuma solicitação pendente de abertura de coleta para este filtro.</td></tr>`;
+        tbodyPendentes.innerHTML = `<tr><td colspan="10" class="py-6 text-center text-slate-400 font-medium">Nenhuma solicitação finalizada pendente de abertura de coleta para este filtro.</td></tr>`;
       } else {
         tbodyPendentes.innerHTML = pendentesFiltrados.map(p => {
-          const vencido = p.situacao.includes('FORA');
+          const alerta2d = !p.isFora && p.diasRestNum >= 0 && p.diasRestNum <= 2;
+          const rowBg = p.isFora ? 'bg-rose-50/60' : (alerta2d ? 'bg-amber-50/70' : 'hover:bg-slate-50');
+          const badgeClass = p.isFora
+            ? 'bg-rose-100 text-rose-800 border border-rose-200'
+            : (alerta2d ? 'bg-yellow-200 text-amber-950 border border-yellow-400' : 'bg-emerald-100 text-emerald-800 border border-emerald-200');
+
           return `
-            <tr class="${vencido ? 'bg-rose-50/60' : 'hover:bg-amber-50/40'}">
-              <td class="py-2.5 px-3 font-bold text-slate-800 whitespace-nowrap">${p.id}</td>
-              <td class="py-2.5 px-3 text-slate-600 max-w-[170px] truncate" title="${p.solicitante}">${p.solicitante}</td>
-              <td class="py-2.5 px-3 font-medium whitespace-nowrap">${p.gmo} <span class="text-[10px] text-slate-400">(${p.ddd})</span></td>
-              <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${p.coordenador}</td>
-              <td class="py-2.5 px-3 font-mono text-slate-700 whitespace-nowrap">${p.sap}</td>
-              <td class="py-2.5 px-3 text-slate-600 max-w-[230px] truncate" title="${p.equip}">${p.equip}</td>
-              <td class="py-2.5 px-3 text-center font-bold">${p.qtd}</td>
-              <td class="py-2.5 px-3 text-center text-slate-600 whitespace-nowrap">${p.dtAbertura}</td>
-              <td class="py-2.5 px-3 text-center text-slate-600 whitespace-nowrap">${p.dtLimite}</td>
-              <td class="py-2.5 px-3 text-center font-bold whitespace-nowrap ${vencido ? 'text-rose-600' : 'text-emerald-700'}">${p.diasRest}</td>
-              <td class="py-2.5 px-3 text-center whitespace-nowrap">
-                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold inline-block whitespace-nowrap ${vencido ? 'bg-rose-100 text-rose-800 border border-rose-200' : 'bg-amber-100 text-amber-800 border border-amber-200'}">
+            <tr class="${rowBg}">
+              <td class="py-2 px-2.5 font-bold text-slate-800 truncate">${p.id}</td>
+              <td class="py-2 px-2 font-medium truncate" title="${p.gmo} (${p.ddd})">${p.gmo} <span class="text-[10px] text-slate-400">(${p.ddd})</span></td>
+              <td class="py-2 px-2 text-slate-600 truncate" title="${p.coordenador}">${p.coordenador}</td>
+              <td class="py-2 px-2 font-mono text-slate-700 truncate">${p.sap}</td>
+              <td class="py-2 px-2 text-slate-600 truncate" title="${p.equip}">${p.equip}</td>
+              <td class="py-2 px-1.5 text-center font-bold">${p.qtd}</td>
+              <td class="py-2 px-2 text-center text-slate-600 truncate" title="${p.dtAbertura}">${p.dtAbertura.split(' ')[0]}</td>
+              <td class="py-2 px-2 text-center text-slate-600 truncate" title="${p.dtLimite}">${p.dtLimite.split(' ')[0]}</td>
+              <td class="py-2 px-1.5 text-center font-bold ${p.isFora ? 'text-rose-600' : (alerta2d ? 'text-amber-700' : 'text-emerald-700')}">${p.diasRestStr}</td>
+              <td class="py-2 px-2 text-center">
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold inline-block whitespace-nowrap ${badgeClass}">
                   ${p.situacao}
                 </span>
               </td>
@@ -903,6 +980,7 @@
         }).join('');
       }
 
+      // Régua de Pontuação
       const faixas = [
         { desc: '% = 100%', pts: 5 },
         { desc: '99% <= % < 100%', pts: 0 },
@@ -926,6 +1004,7 @@
         </tr>
       `).join('');
 
+      // Card Ofensores (do mês selecionado)
       const ofensoresFiltrados = filtroDDD === 'TODOS'
         ? listaOfensores
         : listaOfensores.filter(o => o.ddd === filtroDDD);
@@ -934,18 +1013,17 @@
       const tbodyOfensores = document.getElementById('tbodyOfensores');
 
       if (ofensoresFiltrados.length === 0) {
-        tbodyOfensores.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-slate-400 font-medium">Nenhuma solicitação fora do prazo encontrada para este filtro.</td></tr>`;
+        tbodyOfensores.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400 font-medium">Nenhuma solicitação finalizada fora do prazo no mês selecionado.</td></tr>`;
       } else {
         tbodyOfensores.innerHTML = ofensoresFiltrados.map(o => `
           <tr class="hover:bg-rose-50/50">
             <td class="py-2.5 px-3 font-bold text-slate-800 whitespace-nowrap">${o.id}</td>
-            <td class="py-2.5 px-3 text-slate-600 max-w-[150px] truncate" title="${o.solicitante}">${o.solicitante}</td>
             <td class="py-2.5 px-3 font-medium whitespace-nowrap">${o.gmo} <span class="text-[10px] text-slate-400">(${o.ddd})</span></td>
             <td class="py-2.5 px-3 font-semibold text-slate-700 whitespace-nowrap">${o.coord}</td>
             <td class="py-2.5 px-3 font-mono text-slate-700 whitespace-nowrap">${o.sap}</td>
             <td class="py-2.5 px-3 font-mono text-slate-600 whitespace-nowrap">${o.idColeta}</td>
             <td class="py-2.5 px-3 text-center font-bold text-rose-700">${o.qtd}</td>
-            <td class="py-2.5 px-3 text-center text-slate-600 whitespace-nowrap">${o.dtLimite}</td>
+            <td class="py-2.5 px-3 text-center text-slate-600 whitespace-nowrap">${o.dtLimite.split(' ')[0]}</td>
             <td class="py-2.5 px-3 text-center whitespace-nowrap">
               <span class="bg-rose-100 text-rose-800 border border-rose-200 font-bold px-2.5 py-1 rounded-md text-[10px] inline-block whitespace-nowrap">
                 ${o.situacao}
