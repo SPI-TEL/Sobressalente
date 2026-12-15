@@ -78,9 +78,9 @@
     <div class="bg-white px-4 py-3 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
       <div class="flex flex-wrap items-center gap-4">
         <div>
-          <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Mês de Referência (Indicadores)</label>
+          <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Período / Mês Abertura</label>
           <select id="filtroMes" onchange="reprocessarBase()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <!-- Preenchido automaticamente com o mês atual + meses disponíveis na base -->
+            <!-- Preenchido via JS -->
           </select>
         </div>
 
@@ -102,10 +102,15 @@
 
       <!-- Pílulas de Regra -->
       <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300">✓ Escopo: Somente Finalizadas</span>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300">✓ Escopo: Status = FINALIZADO</span>
         <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">● Meta ≥ 99,00% (+5 pts se 100%)</span>
         <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">● Crítico &lt; 97,00% (Peso 3%)</span>
       </div>
+    </div>
+
+    <!-- Alerta caso a aba Controle ainda não tenha sido atualizada com a coluna Status Solicitação -->
+    <div id="avisoColunaStatus" class="hidden bg-amber-50 border border-amber-300 text-amber-900 px-4 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between">
+      <span>⚠️ <b>Atenção:</b> A coluna <b>"Status Solicitação"</b> ainda não foi encontrada na aba <i>Controle</i> do Google Sheets. Execute a macro atualizada na planilha para filtrar exclusivamente os registros <b>FINALIZADO</b>.</span>
     </div>
 
     <!-- ===================================================================== -->
@@ -125,7 +130,7 @@
             <span id="kpiIndiceGeral" class="text-2xl font-extrabold text-rose-400">0,00%</span>
             <span id="kpiBadgeStatus" class="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/40">Abaixo da meta</span>
           </div>
-          <div class="text-[10px] text-slate-400">Indicador Q_Dev_Sobres • Finalizadas no Mês</div>
+          <div class="text-[10px] text-slate-400">Indicador Q_Dev_Sobres • Avaliação Oficial</div>
         </div>
 
         <div class="bg-white px-4 py-3 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
@@ -250,14 +255,14 @@
     <!-- ===================================================================== -->
     <div id="viewAnalitico" class="hidden space-y-4">
 
-      <!-- LINHA 1: CARD EXPANDIDO DE SOLICITAÇÕES PENDENTES DE ABERTURA (SEM SCROLL HORIZONTAL + TOTALIZADORES) -->
+      <!-- LINHA 1: CARD EXPANDIDO DE SOLICITAÇÕES PENDENTES DE ABERTURA -->
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="bg-amber-600 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span>⏳</span>
             <div>
               <h3 class="text-xs font-bold uppercase tracking-wide">Solicitações Pendentes de Abertura de Coleta</h3>
-              <span class="text-[10px] text-amber-100">Base completa de solicitações FINALIZADAS aguardando abertura de coleta</span>
+              <span class="text-[10px] text-amber-100">Somente solicitações FINALIZADAS com saldo pendente de abertura</span>
             </div>
           </div>
 
@@ -324,7 +329,7 @@
           <div class="bg-rose-900 text-white px-4 py-2.5 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span>🚨</span>
-              <h3 class="text-xs font-bold uppercase tracking-wide">Ofensores / Solicitações Fora do Prazo (Mês Selecionado)</h3>
+              <h3 class="text-xs font-bold uppercase tracking-wide">Ofensores / Solicitações Fora do Prazo</h3>
             </div>
             <span id="badgeQtdOfensores" class="text-[11px] bg-rose-700 px-3 py-0.5 rounded-full font-bold">0 registros</span>
           </div>
@@ -388,7 +393,7 @@
     let chartFinanceiro = null;
 
     // =========================================================================
-    // 2. FUNÇÕES AUXILIARES (MÊS ATUAL, PONTUAÇÃO E ORDENAÇÃO)
+    // 2. FUNÇÕES AUXILIARES
     // =========================================================================
     function getMesAnoAtual() {
       const hoje = new Date();
@@ -411,24 +416,25 @@
         }
       });
 
-      // Ordena do mais recente para o mais antigo
       const mesesOrdenados = Array.from(mesesSet).sort((a, b) => {
         const [mA, yA] = a.split('/').map(Number);
         const [mB, yB] = b.split('/').map(Number);
         return (yB * 12 + mB) - (yA * 12 + mA);
       });
 
-      select.innerHTML = mesesOrdenados.map(m => {
-        const [mm, yyyy] = m.split('/');
-        const label = `${NOMES_MESES[mm] || mm} / ${yyyy} (${m})`;
-        return `<option value="${m}">${label}</option>`;
-      }).join('') + `<option value="TODOS">Todos os Meses (Acumulado)</option>`;
+      // A opção "TODOS" representa a Avaliação Oficial do Ciclo (igual à aba Avaliacao do Excel)
+      select.innerHTML =
+        `<option value="TODOS">Avaliação Oficial do Ciclo (Todas Finalizadas)</option>` +
+        mesesOrdenados.map(m => {
+          const [mm, yyyy] = m.split('/');
+          const label = `Abertas em ${NOMES_MESES[mm] || mm} / ${yyyy} (${m})`;
+          return `<option value="${m}">${label}</option>`;
+        }).join('');
 
-      // Seleciona sempre o mês atual no primeiro carregamento, ou mantém seleção do usuário
       if (valorAnterior && Array.from(select.options).some(o => o.value === valorAnterior)) {
         select.value = valorAnterior;
       } else {
-        select.value = mesAtual;
+        select.value = 'TODOS';
       }
     }
 
@@ -535,6 +541,16 @@
         complete: function(results) {
           btn.innerHTML = '<span>🔄</span> Sincronizar';
           rawRowsPlanilha = results.data || [];
+
+          // Verifica se a coluna Status Solicitação já existe na planilha
+          const temColunaStatus = rawRowsPlanilha.length > 0 && ('Status Solicitação' in rawRowsPlanilha[0] || 'Status' in rawRowsPlanilha[0]);
+          const avisoEl = document.getElementById('avisoColunaStatus');
+          if (!temColunaStatus) {
+            avisoEl.classList.remove('hidden');
+          } else {
+            avisoEl.classList.add('hidden');
+          }
+
           popularFiltroMeses(rawRowsPlanilha);
           reprocessarBase();
 
@@ -568,15 +584,17 @@
       const novosOfensores = [];
       const idsProcessados = new Set();
 
+      const temColunaStatus = rawRowsPlanilha.length > 0 && ('Status Solicitação' in rawRowsPlanilha[0] || 'Status' in rawRowsPlanilha[0]);
+
       rawRowsPlanilha.forEach(r => {
         const idReq = String(r['ID Requisição'] || '').trim();
         if (!/^\d{6,15}$/.test(idReq)) return;
         if (idsProcessados.has(idReq)) return;
         idsProcessados.add(idReq);
 
-        // REGRA 1: Somente solicitações com Status = FINALIZADO são de nossa responsabilidade
+        // TRAVA RÍGIDA: Somente Status = FINALIZADO entra no portal
         const statusSol = String(r['Status Solicitação'] || r['Status'] || '').trim().toUpperCase();
-        if (statusSol && statusSol !== 'FINALIZADO') {
+        if (temColunaStatus && statusSol !== 'FINALIZADO') {
           return;
         }
 
@@ -585,6 +603,9 @@
 
         let qtdRaw = Number(String(r['Qtd Atender'] || r['Qtd Solicitada'] || '1').replace(',', '.'));
         const qtd = (isNaN(qtdRaw) || qtdRaw <= 0 || qtdRaw > 500) ? 1 : qtdRaw;
+
+        const restaColetarRaw = r['Resta Coletar'];
+        const restaColetar = (restaColetarRaw !== undefined && restaColetarRaw !== '') ? Number(String(restaColetarRaw).replace(',', '.')) : qtd;
 
         const gmo = String(r['GMO'] || '').trim();
         const drs = String(r['DRS Atender'] || '').trim();
@@ -601,8 +622,8 @@
         const infoDDD = mapaDDD[chave];
         const isFora = sitPrazo.includes('FORA DO PRAZO');
 
-        // REGRA 2: Na listagem de pendentes deixar TUDO (todos os meses, desde que FINALIZADO e Coleta Aberta? = NÃO)
-        if (coletaAberta === 'NÃO' || coletaAberta === 'NAO') {
+        // 1. Pendências de Abertura: Somente FINALIZADO + Coleta Aberta? = NÃO + Resta Coletar > 0
+        if ((coletaAberta === 'NÃO' || coletaAberta === 'NAO') && restaColetar > 0) {
           novosPendentes.push({
             id: idReq,
             gmo,
@@ -621,7 +642,7 @@
           });
         }
 
-        // REGRA 3: Aplicar filtro de Mês de Referência nos indicadores, gráficos e ofensores do mês
+        // 2. Filtro de Mês para indicadores (por padrão 'TODOS' = Avaliação Oficial do Ciclo de Finalizadas)
         if (filtroMes !== 'TODOS' && !dtAbertura.includes(filtroMes)) {
           return;
         }
@@ -693,7 +714,6 @@
         ? dddsCalculados
         : dddsCalculados.filter(d => d.ddd === filtroDDD);
 
-      // KPIs Superiores
       const kpiDentro = dddsFiltrados.reduce((acc, r) => acc + r.dentro, 0);
       const kpiFora = dddsFiltrados.reduce((acc, r) => acc + r.fora, 0);
       const kpiTotal = kpiDentro + kpiFora;
@@ -724,7 +744,6 @@
       document.getElementById('kpiFinanceiroGeral').innerText = formatarMoedaBR(kpiImpacto);
       document.getElementById('kpiFinanceiroGeral').className = `text-xl font-extrabold my-0.5 ${kpiImpacto >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
 
-      // Tabela Consolidada por Coordenação
       const tbodyPart = document.getElementById('tbodyParticipacao');
       tbodyPart.innerHTML = '';
 
@@ -774,7 +793,6 @@
         </tr>
       `;
 
-      // Tabela Detalhada por DDD Individual
       const tbodyDDD = document.getElementById('tbodyDDD');
       tbodyDDD.innerHTML = '';
 
@@ -927,7 +945,7 @@
     }
 
     // =========================================================================
-    // 6. ABA ANALÍTICA (TOTALIZADORES + LISTAGEM SEM SCROLL HORIZONTAL)
+    // 6. ABA ANALÍTICA
     // =========================================================================
     function renderizarAbaAnalitica() {
       const filtroDDD = document.getElementById('filtroCoord').value;
@@ -936,7 +954,6 @@
         ? listaPendentes
         : listaPendentes.filter(p => p.ddd === filtroDDD);
 
-      // Cálculo dos Totalizadores de Pendências
       const qtdTotalPend = pendentesFiltrados.length;
       const qtdForaPend = pendentesFiltrados.filter(p => p.isFora).length;
       const qtdDentroPend = qtdTotalPend - qtdForaPend;
@@ -980,7 +997,6 @@
         }).join('');
       }
 
-      // Régua de Pontuação
       const faixas = [
         { desc: '% = 100%', pts: 5 },
         { desc: '99% <= % < 100%', pts: 0 },
@@ -1004,7 +1020,6 @@
         </tr>
       `).join('');
 
-      // Card Ofensores (do mês selecionado)
       const ofensoresFiltrados = filtroDDD === 'TODOS'
         ? listaOfensores
         : listaOfensores.filter(o => o.ddd === filtroDDD);
@@ -1013,7 +1028,7 @@
       const tbodyOfensores = document.getElementById('tbodyOfensores');
 
       if (ofensoresFiltrados.length === 0) {
-        tbodyOfensores.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400 font-medium">Nenhuma solicitação finalizada fora do prazo no mês selecionado.</td></tr>`;
+        tbodyOfensores.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400 font-medium">Nenhuma solicitação finalizada fora do prazo encontrada.</td></tr>`;
       } else {
         tbodyOfensores.innerHTML = ofensoresFiltrados.map(o => `
           <tr class="hover:bg-rose-50/50">
