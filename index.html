@@ -90,8 +90,8 @@
             <option value="TODOS">Todos os DDDs (TEL SPI)</option>
             <option value="12">DDD 12 (Roberto Carlos)</option>
             <option value="15">DDD 15 (Roberto Carlos)</option>
-            <option value="14">DDD 14 (Jefferson Cardoso)</option>
-            <option value="18">DDD 18 (Jefferson Cardoso)</option>
+            <option value="14">DDD 14 (Matheus Mello)</option>
+            <option value="18">DDD 18 (Matheus Mello)</option>
             <option value="16">DDD 16 (Silvio Kowaski)</option>
             <option value="17">DDD 17 (Silvio Kowaski)</option>
             <option value="[CAS] 19">DDD 19 - CAS (Fabio Toshio)</option>
@@ -102,7 +102,7 @@
 
       <!-- Pílulas de Regra -->
       <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300">✓ Escopo: Status = FINALIZADO</span>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300">✓ Escopo: UF = SP & Status = FINALIZADO</span>
         <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">● Meta ≥ 99,00% (+5 pts se 100%)</span>
         <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">● Crítico &lt; 97,00% (Peso 3%)</span>
       </div>
@@ -262,7 +262,7 @@
             <span>⏳</span>
             <div>
               <h3 class="text-xs font-bold uppercase tracking-wide">Solicitações Pendentes de Abertura de Coleta</h3>
-              <span class="text-[10px] text-amber-100">Somente solicitações FINALIZADAS com saldo pendente de abertura</span>
+              <span class="text-[10px] text-amber-100">Somente solicitações FINALIZADAS (SP) com saldo pendente de abertura</span>
             </div>
           </div>
 
@@ -370,7 +370,7 @@
 
     const COORDENADORES_MAP = {
       'DDD 19 - CAS': 'Fabio Toshio',
-      'DDD 14 - DDD 18': 'Jefferson Cardoso',
+      'DDD 14 - DDD 18': 'Matheus Mello',
       'DDD 16': 'Silvio Kowaski',
       'DDD 12 - DDD 15': 'Roberto Carlos',
       'DDD 19 - PAA': 'Marcio Fortes',
@@ -422,7 +422,6 @@
         return (yB * 12 + mB) - (yA * 12 + mA);
       });
 
-      // A opção "TODOS" representa a Avaliação Oficial do Ciclo (igual à aba Avaliacao do Excel)
       select.innerHTML =
         `<option value="TODOS">Avaliação Oficial do Ciclo (Todas Finalizadas)</option>` +
         mesesOrdenados.map(m => {
@@ -542,7 +541,6 @@
           btn.innerHTML = '<span>🔄</span> Sincronizar';
           rawRowsPlanilha = results.data || [];
 
-          // Verifica se a coluna Status Solicitação já existe na planilha
           const temColunaStatus = rawRowsPlanilha.length > 0 && ('Status Solicitação' in rawRowsPlanilha[0] || 'Status' in rawRowsPlanilha[0]);
           const avisoEl = document.getElementById('avisoColunaStatus');
           if (!temColunaStatus) {
@@ -587,6 +585,9 @@
       const temColunaStatus = rawRowsPlanilha.length > 0 && ('Status Solicitação' in rawRowsPlanilha[0] || 'Status' in rawRowsPlanilha[0]);
 
       rawRowsPlanilha.forEach(r => {
+        const uf = String(r['UF'] || 'SP').trim().toUpperCase();
+        if (uf !== 'SP') return;
+
         const idReq = String(r['ID Requisição'] || '').trim();
         if (!/^\d{6,15}$/.test(idReq)) return;
         if (idsProcessados.has(idReq)) return;
