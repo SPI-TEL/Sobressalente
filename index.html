@@ -23,72 +23,69 @@
     }
   </style>
 </head>
-<body class="min-h-screen pb-10">
+<body class="min-h-screen pb-4">
 
-  <!-- TOP HEADER -->
-  <header class="bg-[#0b132b] text-white px-6 py-3.5 shadow-md">
-    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <div class="bg-blue-600 p-2 rounded-xl flex items-center justify-center shadow-inner">
-          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+  <!-- TOP HEADER (Compactado) -->
+  <header class="bg-[#0b132b] text-white px-4 py-2 shadow-md">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="bg-blue-600 p-1.5 rounded-lg flex items-center justify-center shadow-inner">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
           </svg>
         </div>
         <div>
-          <h1 class="text-lg font-extrabold tracking-tight uppercase">MOVIMENTAÇÃO DE SOBRESSALENTES</h1>
-          <p class="text-[11px] text-slate-400">Contrato Vivo • Gestão Operacional & Avaliação de Coleta • Atualização no 1º horário útil</p>
+          <h1 class="text-base font-extrabold tracking-tight uppercase leading-tight">MOVIMENTAÇÃO DE SOBRESSALENTES</h1>
+          <p class="text-[10px] text-slate-400 leading-tight">Contrato Vivo • Gestão Operacional & Avaliação de Coleta • Atualização no 1º horário útil</p>
         </div>
       </div>
 
       <!-- Alinhado à direita -->
-      <div class="ml-auto flex items-center justify-end gap-2.5 no-print">
-        <div class="text-right border-r border-slate-700 pr-3">
-          <div class="text-[9px] uppercase tracking-wider text-slate-400">Última Sincronização</div>
-          <div id="lastSyncTime" class="text-xs font-bold text-emerald-400">Sincronizando...</div>
+      <div class="ml-auto flex items-center justify-end gap-2 no-print">
+        <div class="text-right border-r border-slate-700 pr-2.5">
+          <div class="text-[8px] uppercase tracking-wider text-slate-400">Última Sincronização</div>
+          <div id="lastSyncTime" class="text-[11px] font-bold text-emerald-400 leading-tight">Sincronizando...</div>
         </div>
 
-        <button onclick="sincronizarGoogleSheets()" id="btnSync" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+        <button onclick="sincronizarGoogleSheets()" id="btnSync" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold px-2.5 py-1 rounded-md flex items-center gap-1 transition">
           <span>🔄</span> Sincronizar
         </button>
 
-        <button onclick="window.print()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+        <button onclick="window.print()" class="bg-slate-700 hover:bg-slate-600 text-white text-[11px] font-semibold px-2.5 py-1 rounded-md flex items-center gap-1 transition">
           <span>🖨️</span> PDF
         </button>
 
-        <button onclick="exportarExcel()" id="btnExport" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+        <button onclick="exportarExcel()" id="btnExport" class="bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-semibold px-2.5 py-1 rounded-md flex items-center gap-1 transition">
           <span>📥</span> Exportar Excel
         </button>
       </div>
     </div>
   </header>
 
-  <!-- NAVEGAÇÃO DE ABAS -->
-  <div class="bg-white border-b border-slate-200 px-6 py-2 no-print">
-    <div class="max-w-[1440px] mx-auto flex items-center gap-2.5">
-      <button id="tabVisaoGeral" onclick="alternarAba('geral')" class="bg-[#0b132b] text-white text-xs font-bold px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 shadow-sm">
-        <span>📊</span> Índice & Participação (Mês Atual)
-      </button>
-      <button id="tabAnalitico" onclick="alternarAba('analitico')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 transition">
-        <span>🔍</span> Analítico
-      </button>
-    </div>
-  </div>
+  <!-- NAVEGAÇÃO DE ABAS (Compactada) -->
+  <div class="bg-white border-b border-slate-200 px-4 py-1.5 no-print">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <button id="tabVisaoGeral" onclick="alternarAba('geral')" class="bg-[#0b132b] text-white text-[11px] font-bold px-3 py-1 rounded-md flex items-center gap-1.5 shadow-sm">
+          <span>📊</span> Índice & Participação (Mês Atual)
+        </button>
+        <button id="tabAnalitico" onclick="alternarAba('analitico')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md flex items-center gap-1.5 transition">
+          <span>🔍</span> Analítico
+        </button>
+      </div>
 
-  <main class="max-w-[1440px] mx-auto px-6 mt-4 space-y-4">
-
-    <!-- BARRA DE FILTROS -->
-    <div class="bg-white px-4 py-3 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex flex-wrap items-center gap-4">
-        <div>
-          <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Período / Mês Abertura</label>
-          <select id="filtroMes" onchange="reprocessarBase()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <!-- FILTROS INTEGRADOS NA MESMA FAIXA PARA GESTÃO À VISTA -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-1.5">
+          <label class="text-[10px] font-bold uppercase text-slate-500">Período:</label>
+          <select id="filtroMes" onchange="reprocessarBase()" class="border border-slate-300 rounded-md px-2 py-1 text-[11px] font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
             <!-- Preenchido via JS -->
           </select>
         </div>
 
-        <div>
-          <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Filtrar DDD / Coordenação</label>
-          <select id="filtroCoord" onchange="atualizarDashboard()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <div class="flex items-center gap-1.5">
+          <label class="text-[10px] font-bold uppercase text-slate-500">DDD / Coord:</label>
+          <select id="filtroCoord" onchange="atualizarDashboard()" class="border border-slate-300 rounded-md px-2 py-1 text-[11px] font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option value="TODOS">Todos os DDDs (TEL SPI)</option>
             <option value="12">DDD 12 (Roberto Carlos)</option>
             <option value="15">DDD 15 (Roberto Carlos)</option>
@@ -102,141 +99,144 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <main class="max-w-[1440px] mx-auto px-4 mt-2.5 space-y-2.5">
 
     <!-- Alerta caso a aba Controle ainda não tenha sido atualizada com a coluna Status Solicitação -->
-    <div id="avisoColunaStatus" class="hidden bg-amber-50 border border-amber-300 text-amber-900 px-4 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between">
+    <div id="avisoColunaStatus" class="hidden bg-amber-50 border border-amber-300 text-amber-900 px-3 py-1.5 rounded-lg text-[11px] font-medium flex items-center justify-between">
       <span>⚠️ <b>Atenção:</b> A coluna <b>"Status Solicitação"</b> ainda não foi encontrada na aba <i>Controle</i> do Google Sheets. Execute a macro atualizada na planilha para filtrar exclusivamente os registros <b>FINALIZADO</b>.</span>
     </div>
 
     <!-- ===================================================================== -->
     <!-- ABA 1: VISÃO GERAL                                                    -->
     <!-- ===================================================================== -->
-    <div id="viewGeral" class="space-y-4">
+    <div id="viewGeral" class="space-y-2.5">
 
       <!-- CARDS DE KPI COMPACTOS -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2">
         
-        <div class="lg:col-span-2 bg-[#0b132b] text-white px-4 py-3 rounded-xl shadow-sm flex flex-col justify-between">
+        <div class="lg:col-span-2 bg-[#0b132b] text-white px-3 py-2 rounded-lg shadow-sm flex flex-col justify-between">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400">ÍNDICE CONSOLIDADO</span>
-            <span class="text-[10px] font-semibold bg-slate-800/90 px-2 py-0.5 rounded text-slate-300 border border-slate-700">Meta 99,0%</span>
+            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-400">ÍNDICE CONSOLIDADO</span>
+            <span class="text-[9px] font-semibold bg-slate-800/90 px-1.5 py-0.5 rounded text-slate-300 border border-slate-700">Meta 99,0%</span>
           </div>
-          <div class="my-1 flex items-center gap-3">
-            <span id="kpiIndiceGeral" class="text-2xl font-extrabold text-rose-400">0,00%</span>
-            <span id="kpiBadgeStatus" class="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/40">Abaixo da meta</span>
+          <div class="my-0.5 flex items-center gap-2">
+            <span id="kpiIndiceGeral" class="text-xl font-extrabold text-rose-400 leading-none">0,00%</span>
+            <span id="kpiBadgeStatus" class="text-[9px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">Abaixo da meta</span>
           </div>
-          <div class="text-[10px] text-slate-400">Indicador Q_Dev_Sobres • Avaliação Oficial</div>
+          <div class="text-[9px] text-slate-400">Indicador Q_Dev_Sobres • Avaliação Oficial</div>
         </div>
 
-        <div class="bg-white px-4 py-3 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
-          <span class="text-[10px] font-bold uppercase text-slate-400">TOTAL ENTREGUES</span>
-          <div id="kpiTotalEntregues" class="text-2xl font-extrabold text-slate-900 my-0.5">0</div>
-          <div class="text-[10px] text-slate-500">Unidades finalizadas</div>
+        <div class="bg-white px-3 py-2 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
+          <span class="text-[9px] font-bold uppercase text-slate-400">TOTAL ENTREGUES</span>
+          <div id="kpiTotalEntregues" class="text-xl font-extrabold text-slate-900 leading-tight">0</div>
+          <div class="text-[9px] text-slate-500">Unidades finalizadas</div>
         </div>
 
-        <div class="bg-white px-4 py-3 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
-          <span class="text-[10px] font-bold uppercase text-emerald-600">DENTRO DO PRAZO</span>
-          <div id="kpiDentroPrazo" class="text-2xl font-extrabold text-emerald-600 my-0.5">0</div>
-          <div class="text-[10px] text-slate-500">Coleta aberta no SLA</div>
+        <div class="bg-white px-3 py-2 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
+          <span class="text-[9px] font-bold uppercase text-emerald-600">DENTRO DO PRAZO</span>
+          <div id="kpiDentroPrazo" class="text-xl font-extrabold text-emerald-600 leading-tight">0</div>
+          <div class="text-[9px] text-slate-500">Coleta aberta no SLA</div>
         </div>
 
-        <div class="bg-white px-4 py-3 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
-          <span class="text-[10px] font-bold uppercase text-rose-600">FORA DO PRAZO</span>
-          <div id="kpiForaPrazo" class="text-2xl font-extrabold text-rose-600 my-0.5">0</div>
-          <div class="text-[10px] text-slate-500">Atraso abertura coleta</div>
+        <div class="bg-white px-3 py-2 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
+          <span class="text-[9px] font-bold uppercase text-rose-600">FORA DO PRAZO</span>
+          <div id="kpiForaPrazo" class="text-xl font-extrabold text-rose-600 leading-tight">0</div>
+          <div class="text-[9px] text-slate-500">Atraso abertura coleta</div>
         </div>
 
-        <div class="bg-white px-4 py-3 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
-          <span class="text-[10px] font-bold uppercase text-slate-400">PONTUAÇÃO GERAL</span>
-          <div id="kpiPontuacaoGeral" class="text-2xl font-extrabold text-rose-600 my-0.5">0 pts</div>
-          <div class="text-[10px] text-slate-500">Fator: <span id="kpiFator" class="font-bold text-rose-600">0,00%</span></div>
+        <div class="bg-white px-3 py-2 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
+          <span class="text-[9px] font-bold uppercase text-slate-400">PONTUAÇÃO GERAL</span>
+          <div id="kpiPontuacaoGeral" class="text-xl font-extrabold text-rose-600 leading-tight">0 pts</div>
+          <div class="text-[9px] text-slate-500">Fator: <span id="kpiFator" class="font-bold text-rose-600">0,00%</span></div>
         </div>
 
-        <div class="bg-white px-4 py-3 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
-          <span class="text-[10px] font-bold uppercase text-slate-400">IMPACTO FINANCEIRO</span>
-          <div id="kpiFinanceiroGeral" class="text-xl font-extrabold text-rose-600 my-0.5">R$ -</div>
-          <div class="text-[10px] text-slate-500">Peso contratual: 3%</div>
+        <div class="bg-white px-3 py-2 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
+          <span class="text-[9px] font-bold uppercase text-slate-400">IMPACTO FINANCEIRO</span>
+          <div id="kpiFinanceiroGeral" class="text-lg font-extrabold text-rose-600 leading-tight">R$ -</div>
+          <div class="text-[9px] text-slate-500">Peso contratual: 3%</div>
         </div>
 
       </div>
 
-      <!-- GRÁFICOS LINHA 1: ÍNDICE E PARTICIPAÇÃO FINANCEIRA -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-          <div class="flex items-center justify-between mb-2">
+      <!-- GRÁFICOS LINHA 1: ÍNDICE E PARTICIPAÇÃO FINANCEIRA (Compactados para Gestão à Vista) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+        <div class="bg-white p-2.5 rounded-lg shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-1">
             <div>
-              <h2 class="text-sm font-bold text-slate-800">Índice Sobressalente por DDD (Meta 99%)</h2>
-              <p class="text-[11px] text-slate-500">Percentual de unidades finalizadas com coleta aberta no prazo</p>
+              <h2 class="text-xs font-bold text-slate-800 leading-tight">Índice Sobressalente por DDD (Meta 99%)</h2>
+              <p class="text-[10px] text-slate-500 leading-tight">Percentual de unidades finalizadas com coleta aberta no prazo</p>
             </div>
-            <span class="text-[11px] font-bold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-md border border-rose-200">Meta: 99,0%</span>
+            <span class="text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">Meta: 99,0%</span>
           </div>
-          <div class="h-64">
+          <div class="h-44">
             <canvas id="chartIndiceDDD"></canvas>
           </div>
         </div>
 
-        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-          <div class="flex items-center justify-between mb-2">
+        <div class="bg-white p-2.5 rounded-lg shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-1">
             <div>
-              <h2 class="text-sm font-bold text-slate-800">Participação Financeira por DDD (R$)</h2>
-              <p class="text-[11px] text-slate-500">Rateio proporcional do impacto financeiro por DDD (Meta R$ 0,00)</p>
+              <h2 class="text-xs font-bold text-slate-800 leading-tight">Participação Financeira por DDD (R$)</h2>
+              <p class="text-[10px] text-slate-500 leading-tight">Rateio proporcional do impacto financeiro por DDD (Meta R$ 0,00)</p>
             </div>
-            <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-md">Peso: 3%</span>
+            <span class="text-[10px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">Peso: 3%</span>
           </div>
-          <div class="h-64">
+          <div class="h-44">
             <canvas id="chartParticipacaoDDD"></canvas>
           </div>
         </div>
       </div>
 
       <!-- GRÁFICOS LINHA 2: DENTRO x FORA (AGRUPADO) E PENDÊNCIAS POR DDD -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-          <div class="flex items-center justify-between mb-2">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+        <div class="bg-white p-2.5 rounded-lg shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-1">
             <div>
-              <h2 class="text-sm font-bold text-slate-800">Quantidade Dentro x Fora do Prazo por DDD</h2>
-              <p class="text-[11px] text-slate-500">Comparativo em colunas agrupadas do volume finalizado no SLA e em atraso</p>
+              <h2 class="text-xs font-bold text-slate-800 leading-tight">Quantidade Dentro x Fora do Prazo por DDD</h2>
+              <p class="text-[10px] text-slate-500 leading-tight">Comparativo em colunas agrupadas do volume finalizado no SLA e em atraso</p>
             </div>
           </div>
-          <div class="h-64">
+          <div class="h-44">
             <canvas id="chartDentroForaDDD"></canvas>
           </div>
         </div>
 
-        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-          <div class="flex items-center justify-between mb-2">
+        <div class="bg-white p-2.5 rounded-lg shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-1">
             <div>
-              <h2 class="text-sm font-bold text-slate-800">Quantidade de Pendências por DDD</h2>
-              <p class="text-[11px] text-slate-500">Solicitações finalizadas pendentes de abertura de coleta</p>
+              <h2 class="text-xs font-bold text-slate-800 leading-tight">Quantidade de Pendências por DDD</h2>
+              <p class="text-[10px] text-slate-500 leading-tight">Solicitações finalizadas pendentes de abertura de coleta</p>
             </div>
-            <span id="badgeTotalPendGrafico" class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-md border border-amber-200">Total: 0</span>
+            <span id="badgeTotalPendGrafico" class="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded border border-amber-200">Total: 0</span>
           </div>
-          <div class="h-64">
+          <div class="h-44">
             <canvas id="chartPendenciasDDD"></canvas>
           </div>
         </div>
       </div>
 
       <!-- TABELA CONSOLIDADA: PARTICIPAÇÃO NA AVALIAÇÃO VIVO POR COORDENAÇÃO -->
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="bg-[#0b132b] text-white px-5 py-2.5 flex items-center justify-between">
-          <h3 class="text-xs font-bold uppercase tracking-wider">Participação na Avaliação VIVO por Coordenação</h3>
-          <span class="text-[11px] text-slate-300">Clique no cabeçalho para ordenar • Rateio proporcional sobre itens Fora do Prazo</span>
+      <div class="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-[#0b132b] text-white px-4 py-1.5 flex items-center justify-between">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider">Participação na Avaliação VIVO por Coordenação</h3>
+          <span class="text-[10px] text-slate-300">Clique no cabeçalho para ordenar • Rateio proporcional sobre itens Fora do Prazo</span>
         </div>
         <div class="overflow-x-auto">
-          <table id="tabelaParticipacao" class="w-full text-xs text-left">
+          <table id="tabelaParticipacao" class="w-full text-[11px] text-left">
             <thead class="bg-slate-100 text-slate-600 font-bold uppercase border-b border-slate-200">
               <tr>
-                <th class="px-4 py-2.5 sortable" onclick="ordenarTabela('tabelaParticipacao', 0, 'text')">Coordenação <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 sortable" onclick="ordenarTabela('tabelaParticipacao', 1, 'text')">Coordenador <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 text-center sortable" onclick="ordenarTabela('tabelaParticipacao', 2, 'num')">Fora <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 text-center sortable" onclick="ordenarTabela('tabelaParticipacao', 3, 'num')">Dentro <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 text-center sortable" onclick="ordenarTabela('tabelaParticipacao', 4, 'num')">Total <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 text-center sortable" onclick="ordenarTabela('tabelaParticipacao', 5, 'num')">Índice <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 text-center">Meta</th>
-                <th class="px-4 py-2.5 text-center sortable" onclick="ordenarTabela('tabelaParticipacao', 7, 'num')">Pontuação <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 text-center sortable" onclick="ordenarTabela('tabelaParticipacao', 8, 'num')">Participação <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 text-right sortable" onclick="ordenarTabela('tabelaParticipacao', 9, 'num')">Impacto Valor (R$) <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 sortable" onclick="ordenarTabela('tabelaParticipacao', 0, 'text')">Coordenação <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 sortable" onclick="ordenarTabela('tabelaParticipacao', 1, 'text')">Coordenador <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 text-center sortable" onclick="ordenarTabela('tabelaParticipacao', 2, 'num')">Fora <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 text-center sortable" onclick="ordenarTabela('tabelaParticipacao', 3, 'num')">Dentro <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 text-center sortable" onclick="ordenarTabela('tabelaParticipacao', 4, 'num')">Total <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 text-center sortable" onclick="ordenarTabela('tabelaParticipacao', 5, 'num')">Índice <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 text-center">Meta</th>
+                <th class="px-3 py-1.5 text-center sortable" onclick="ordenarTabela('tabelaParticipacao', 7, 'num')">Pontuação <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 text-center sortable" onclick="ordenarTabela('tabelaParticipacao', 8, 'num')">Participação <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 text-right sortable" onclick="ordenarTabela('tabelaParticipacao', 9, 'num')">Impacto Valor (R$) <span class="sort-icon text-slate-400">⇅</span></th>
               </tr>
             </thead>
             <tbody id="tbodyParticipacao" class="divide-y divide-slate-200 font-medium"></tbody>
@@ -246,24 +246,24 @@
       </div>
 
       <!-- DETALHAMENTO POR DDD INDIVIDUAL -->
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="bg-slate-800 text-white px-5 py-2.5 flex items-center justify-between">
-          <h3 class="text-xs font-bold uppercase tracking-wider">Detalhamento Operacional por DDD</h3>
-          <span class="text-[11px] text-slate-300">Clique no cabeçalho para ordenar</span>
+      <div class="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-800 text-white px-4 py-1.5 flex items-center justify-between">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider">Detalhamento Operacional por DDD</h3>
+          <span class="text-[10px] text-slate-300">Clique no cabeçalho para ordenar</span>
         </div>
         <div class="overflow-x-auto">
-          <table id="tabelaDDD" class="w-full text-xs text-left">
+          <table id="tabelaDDD" class="w-full text-[11px] text-left">
             <thead class="bg-slate-100 text-slate-600 font-bold uppercase border-b border-slate-200">
               <tr>
-                <th class="px-4 py-2.5 sortable" onclick="ordenarTabela('tabelaDDD', 0, 'text')">DDD <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 sortable" onclick="ordenarTabela('tabelaDDD', 1, 'text')">Coordenação <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 text-center sortable" onclick="ordenarTabela('tabelaDDD', 2, 'num')">Dentro <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 text-center sortable" onclick="ordenarTabela('tabelaDDD', 3, 'num')">Fora <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 text-center sortable" onclick="ordenarTabela('tabelaDDD', 4, 'num')">Volume Total <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 text-center sortable" onclick="ordenarTabela('tabelaDDD', 5, 'num')">Índice HOJE <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 text-center sortable" onclick="ordenarTabela('tabelaDDD', 6, 'num')">Pontuação <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 text-right sortable" onclick="ordenarTabela('tabelaDDD', 7, 'num')">Impacto (R$) <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="px-4 py-2.5 text-center sortable" onclick="ordenarTabela('tabelaDDD', 8, 'text')">Situação <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 sortable" onclick="ordenarTabela('tabelaDDD', 0, 'text')">DDD <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 sortable" onclick="ordenarTabela('tabelaDDD', 1, 'text')">Coordenação <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 text-center sortable" onclick="ordenarTabela('tabelaDDD', 2, 'num')">Dentro <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 text-center sortable" onclick="ordenarTabela('tabelaDDD', 3, 'num')">Fora <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 text-center sortable" onclick="ordenarTabela('tabelaDDD', 4, 'num')">Volume Total <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 text-center sortable" onclick="ordenarTabela('tabelaDDD', 5, 'num')">Índice HOJE <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 text-center sortable" onclick="ordenarTabela('tabelaDDD', 6, 'num')">Pontuação <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 text-right sortable" onclick="ordenarTabela('tabelaDDD', 7, 'num')">Impacto (R$) <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="px-3 py-1.5 text-center sortable" onclick="ordenarTabela('tabelaDDD', 8, 'text')">Situação <span class="sort-icon text-slate-400">⇅</span></th>
               </tr>
             </thead>
             <tbody id="tbodyDDD" class="divide-y divide-slate-200 font-medium"></tbody>
@@ -276,50 +276,50 @@
     <!-- ===================================================================== -->
     <!-- ABA 2: ANALÍTICO                                                      -->
     <!-- ===================================================================== -->
-    <div id="viewAnalitico" class="hidden space-y-4">
+    <div id="viewAnalitico" class="hidden space-y-2.5">
 
       <!-- LINHA 1: CARD EXPANDIDO DE SOLICITAÇÕES PENDENTES DE ABERTURA -->
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="bg-amber-600 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-amber-600 text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span>⏳</span>
             <div>
               <h3 class="text-xs font-bold uppercase tracking-wide">Solicitações Pendentes de Abertura de Coleta</h3>
-              <span class="text-[10px] text-amber-100">Somente solicitações FINALIZADAS (SP) com saldo pendente de abertura</span>
+              <span class="text-[10px] text-amber-100">Clique nos indicadores ao lado para filtrar por status</span>
             </div>
           </div>
 
-          <!-- TOTALIZADORES DE PENDÊNCIAS -->
+          <!-- TOTALIZADORES CLICÁVEIS DE PENDÊNCIAS -->
           <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-            <span id="badgeQtdPendentes" class="bg-amber-900/80 text-white px-2.5 py-1 rounded-md border border-amber-400/30">
+            <button type="button" onclick="filtrarStatusPendencias('TODOS')" id="badgeQtdPendentes" class="bg-amber-900/90 hover:bg-amber-950 text-white px-2.5 py-1 rounded-md border border-amber-300/60 transition cursor-pointer ring-2 ring-white">
               Total Pendentes: 0
-            </span>
-            <span id="badgePendDentro" class="bg-emerald-700 text-white px-2.5 py-1 rounded-md border border-emerald-400/30">
+            </button>
+            <button type="button" onclick="filtrarStatusPendencias('DENTRO')" id="badgePendDentro" class="bg-emerald-700 hover:bg-emerald-800 text-white px-2.5 py-1 rounded-md border border-emerald-400/40 transition cursor-pointer opacity-85">
               Dentro do Prazo: 0
-            </span>
-            <span id="badgePendAlerta2d" class="bg-yellow-400 text-slate-950 px-2.5 py-1 rounded-md shadow-sm">
+            </button>
+            <button type="button" onclick="filtrarStatusPendencias('ALERTA')" id="badgePendAlerta2d" class="bg-yellow-400 hover:bg-yellow-300 text-slate-950 px-2.5 py-1 rounded-md shadow-sm transition cursor-pointer opacity-85">
               ⚠️ Vence ≤ 2 dias: 0
-            </span>
-            <span id="badgePendFora" class="bg-rose-700 text-white px-2.5 py-1 rounded-md border border-rose-400/30">
+            </button>
+            <button type="button" onclick="filtrarStatusPendencias('FORA')" id="badgePendFora" class="bg-rose-700 hover:bg-rose-800 text-white px-2.5 py-1 rounded-md border border-rose-400/40 transition cursor-pointer opacity-85">
               Fora do Prazo: 0
-            </span>
+            </button>
           </div>
         </div>
 
-        <div class="max-h-[440px] overflow-y-auto">
+        <div class="max-h-[420px] overflow-y-auto">
           <table id="tabelaPendentes" class="w-full text-[11px] text-left table-fixed">
             <thead class="bg-slate-100 font-bold text-slate-600 border-b sticky top-0 z-10">
               <tr>
-                <th class="py-2.5 px-2.5 w-[10%] sortable" onclick="ordenarTabela('tabelaPendentes', 0, 'num')">ID Req. <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-2 w-[16%] sortable" onclick="ordenarTabela('tabelaPendentes', 1, 'text')">GMO / DDD <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-2 w-[12%] sortable" onclick="ordenarTabela('tabelaPendentes', 2, 'text')">Coordenador <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-2 w-[9%] sortable" onclick="ordenarTabela('tabelaPendentes', 3, 'text')">Cód. SAP <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-2 w-[17%] sortable" onclick="ordenarTabela('tabelaPendentes', 4, 'text')">Equipamento <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-1.5 w-[5%] text-center sortable" onclick="ordenarTabela('tabelaPendentes', 5, 'num')">Qtd <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-2 w-[9%] text-center sortable" onclick="ordenarTabela('tabelaPendentes', 6, 'date')">Abertura <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-2 w-[8%] text-center sortable" onclick="ordenarTabela('tabelaPendentes', 7, 'date')">Limite <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-1.5 w-[6%] text-center sortable" onclick="ordenarTabela('tabelaPendentes', 8, 'num')">Dias <span class="sort-icon text-slate-400">⇅</span></th>
-                <th class="py-2.5 px-2 w-[8%] text-center sortable" onclick="ordenarTabela('tabelaPendentes', 9, 'text')">Situação <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2 px-2 w-[10%] sortable" onclick="ordenarTabela('tabelaPendentes', 0, 'num')">ID Req. <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2 px-2 w-[16%] sortable" onclick="ordenarTabela('tabelaPendentes', 1, 'text')">GMO / DDD <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2 px-2 w-[12%] sortable" onclick="ordenarTabela('tabelaPendentes', 2, 'text')">Coordenador <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2 px-2 w-[9%] sortable" onclick="ordenarTabela('tabelaPendentes', 3, 'text')">Cód. SAP <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2 px-2 w-[17%] sortable" onclick="ordenarTabela('tabelaPendentes', 4, 'text')">Equipamento <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2 px-1 w-[5%] text-center sortable" onclick="ordenarTabela('tabelaPendentes', 5, 'num')">Qtd <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2 px-1.5 w-[9%] text-center sortable" onclick="ordenarTabela('tabelaPendentes', 6, 'date')">Abertura <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2 px-1.5 w-[8%] text-center sortable" onclick="ordenarTabela('tabelaPendentes', 7, 'date')">Limite <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2 px-1 w-[6%] text-center sortable" onclick="ordenarTabela('tabelaPendentes', 8, 'num')">Dias <span class="sort-icon text-slate-400">⇅</span></th>
+                <th class="py-2 px-1.5 w-[8%] text-center sortable" onclick="ordenarTabela('tabelaPendentes', 9, 'text')">Situação <span class="sort-icon text-slate-400">⇅</span></th>
               </tr>
             </thead>
             <tbody id="tbodyPendentes" class="divide-y divide-slate-200"></tbody>
@@ -328,46 +328,46 @@
       </div>
 
       <!-- LINHA 2: RÉGUA DE PONTUAÇÃO AO LADO DOS OFENSORES -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-start">
 
         <!-- Esquerda (4 cols): Régua de Pontuação -->
-        <div class="lg:col-span-4 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-          <div class="bg-[#0b132b] text-white px-4 py-2.5">
+        <div class="lg:col-span-4 bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-[#0b132b] text-white px-3 py-2">
             <h3 class="text-xs font-bold uppercase">Régua de Pontuação (Q_Dev_Sobres)</h3>
           </div>
-          <table class="w-full text-xs text-center">
+          <table class="w-full text-[11px] text-center">
             <thead class="bg-slate-100 font-bold text-slate-600 border-b">
               <tr>
-                <th class="py-2 px-3">Faixa de Índice (%)</th>
-                <th class="py-2 px-3">Pontuação</th>
-                <th class="py-2 px-3">Fator (Peso 3%)</th>
+                <th class="py-1.5 px-2">Faixa de Índice (%)</th>
+                <th class="py-1.5 px-2">Pontuação</th>
+                <th class="py-1.5 px-2">Fator (Peso 3%)</th>
               </tr>
             </thead>
             <tbody id="tbodyRegua" class="divide-y divide-slate-200 font-semibold"></tbody>
           </table>
         </div>
 
-        <!-- Direita (8 cols): Card Ofensores / Solicitações Fora do Prazo (SEM BARRA HORIZONTAL) -->
-        <div class="lg:col-span-8 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-          <div class="bg-rose-900 text-white px-4 py-2.5 flex items-center justify-between">
+        <!-- Direita (8 cols): Card Ofensores / Solicitações Fora do Prazo -->
+        <div class="lg:col-span-8 bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-rose-900 text-white px-3 py-2 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span>🚨</span>
               <h3 class="text-xs font-bold uppercase tracking-wide">Ofensores / Solicitações Fora do Prazo</h3>
             </div>
-            <span id="badgeQtdOfensores" class="text-[11px] bg-rose-700 px-3 py-0.5 rounded-full font-bold">0 registros</span>
+            <span id="badgeQtdOfensores" class="text-[10px] bg-rose-700 px-2.5 py-0.5 rounded-full font-bold">0 registros</span>
           </div>
-          <div class="max-h-[430px] overflow-y-auto overflow-x-hidden">
+          <div class="max-h-[410px] overflow-y-auto overflow-x-hidden">
             <table id="tabelaOfensores" class="w-full text-[10px] text-left table-fixed">
               <thead class="bg-slate-100 font-bold text-slate-600 border-b sticky top-0 z-10">
                 <tr>
-                  <th class="py-2 px-1.5 w-[13%] sortable" onclick="ordenarTabela('tabelaOfensores', 0, 'num')">ID Req. <span class="sort-icon text-slate-400">⇅</span></th>
-                  <th class="py-2 px-1.5 w-[18%] sortable" onclick="ordenarTabela('tabelaOfensores', 1, 'text')">GMO / DDD <span class="sort-icon text-slate-400">⇅</span></th>
-                  <th class="py-2 px-1.5 w-[14%] sortable" onclick="ordenarTabela('tabelaOfensores', 2, 'text')">Coordenação <span class="sort-icon text-slate-400">⇅</span></th>
-                  <th class="py-2 px-1.5 w-[11%] sortable" onclick="ordenarTabela('tabelaOfensores', 3, 'text')">Cód. SAP <span class="sort-icon text-slate-400">⇅</span></th>
-                  <th class="py-2 px-1.5 w-[13%] sortable" onclick="ordenarTabela('tabelaOfensores', 4, 'text')">ID Coleta <span class="sort-icon text-slate-400">⇅</span></th>
-                  <th class="py-2 px-1 w-[6%] text-center sortable" onclick="ordenarTabela('tabelaOfensores', 5, 'num')">Qtd <span class="sort-icon text-slate-400">⇅</span></th>
-                  <th class="py-2 px-1 w-[11%] text-center sortable" onclick="ordenarTabela('tabelaOfensores', 6, 'date')">Limite <span class="sort-icon text-slate-400">⇅</span></th>
-                  <th class="py-2 px-1.5 w-[14%] text-center sortable" onclick="ordenarTabela('tabelaOfensores', 7, 'text')">Situação <span class="sort-icon text-slate-400">⇅</span></th>
+                  <th class="py-1.5 px-1.5 w-[13%] sortable" onclick="ordenarTabela('tabelaOfensores', 0, 'num')">ID Req. <span class="sort-icon text-slate-400">⇅</span></th>
+                  <th class="py-1.5 px-1.5 w-[18%] sortable" onclick="ordenarTabela('tabelaOfensores', 1, 'text')">GMO / DDD <span class="sort-icon text-slate-400">⇅</span></th>
+                  <th class="py-1.5 px-1.5 w-[14%] sortable" onclick="ordenarTabela('tabelaOfensores', 2, 'text')">Coordenação <span class="sort-icon text-slate-400">⇅</span></th>
+                  <th class="py-1.5 px-1.5 w-[11%] sortable" onclick="ordenarTabela('tabelaOfensores', 3, 'text')">Cód. SAP <span class="sort-icon text-slate-400">⇅</span></th>
+                  <th class="py-1.5 px-1.5 w-[13%] sortable" onclick="ordenarTabela('tabelaOfensores', 4, 'text')">ID Coleta <span class="sort-icon text-slate-400">⇅</span></th>
+                  <th class="py-1.5 px-1 w-[6%] text-center sortable" onclick="ordenarTabela('tabelaOfensores', 5, 'num')">Qtd <span class="sort-icon text-slate-400">⇅</span></th>
+                  <th class="py-1.5 px-1 w-[11%] text-center sortable" onclick="ordenarTabela('tabelaOfensores', 6, 'date')">Limite <span class="sort-icon text-slate-400">⇅</span></th>
+                  <th class="py-1.5 px-1.5 w-[14%] text-center sortable" onclick="ordenarTabela('tabelaOfensores', 7, 'text')">Situação <span class="sort-icon text-slate-400">⇅</span></th>
                 </tr>
               </thead>
               <tbody id="tbodyOfensores" class="divide-y divide-slate-200"></tbody>
@@ -411,6 +411,7 @@
     let listaPendentes = [];
     let listaOfensores = [];
     let estadoOrdenacao = {};
+    let filtroStatusPend = 'TODOS';
 
     let chartIndice = null;
     let chartFinanceiro = null;
@@ -448,17 +449,18 @@
       });
 
       select.innerHTML =
-        `<option value="TODOS">Avaliação Oficial do Ciclo (Todas Finalizadas)</option>` +
         mesesOrdenados.map(m => {
           const [mm, yyyy] = m.split('/');
-          const label = `Abertas em ${NOMES_MESES[mm] || mm} / ${yyyy} (${m})`;
+          const label = `${NOMES_MESES[mm] || mm}/${yyyy} (${m})`;
           return `<option value="${m}">${label}</option>`;
-        }).join('');
+        }).join('') +
+        `<option value="TODOS">Todos os Meses (Ciclo Completo)</option>`;
 
+      // SEMPRE carrega o mês atual na inicialização
       if (valorAnterior && Array.from(select.options).some(o => o.value === valorAnterior)) {
         select.value = valorAnterior;
       } else {
-        select.value = 'TODOS';
+        select.value = mesAtual;
       }
     }
 
@@ -750,25 +752,25 @@
 
       const elIndice = document.getElementById('kpiIndiceGeral');
       elIndice.innerText = formatarPctBR(kpiIndice);
-      elIndice.className = `text-2xl font-extrabold ${kpiIndice >= 99 ? 'text-emerald-400' : 'text-rose-400'}`;
+      elIndice.className = `text-xl font-extrabold leading-none ${kpiIndice >= 99 ? 'text-emerald-400' : 'text-rose-400'}`;
 
       const badge = document.getElementById('kpiBadgeStatus');
       if (kpiIndice >= 99) {
         badge.innerText = 'Meta atingida';
-        badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        badge.className = 'text-[9px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
       } else {
         badge.innerText = 'Abaixo da meta';
-        badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        badge.className = 'text-[9px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40';
       }
 
       document.getElementById('kpiTotalEntregues').innerText = kpiTotal;
       document.getElementById('kpiDentroPrazo').innerText = kpiDentro;
       document.getElementById('kpiForaPrazo').innerText = kpiFora;
       document.getElementById('kpiPontuacaoGeral').innerText = `${kpiPontos > 0 ? '+' : ''}${kpiPontos} pts`;
-      document.getElementById('kpiPontuacaoGeral').className = `text-2xl font-extrabold my-0.5 ${kpiPontos >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+      document.getElementById('kpiPontuacaoGeral').className = `text-xl font-extrabold leading-tight ${kpiPontos >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
       document.getElementById('kpiFator').innerText = `${kpiFator.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}%`;
       document.getElementById('kpiFinanceiroGeral').innerText = formatarMoedaBR(kpiImpacto);
-      document.getElementById('kpiFinanceiroGeral').className = `text-xl font-extrabold my-0.5 ${kpiImpacto >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+      document.getElementById('kpiFinanceiroGeral').className = `text-lg font-extrabold leading-tight ${kpiImpacto >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
 
       const tbodyPart = document.getElementById('tbodyParticipacao');
       tbodyPart.innerHTML = '';
@@ -778,20 +780,20 @@
         const critico = r.indice < 99;
         tbodyPart.innerHTML += `
           <tr class="${critico ? 'bg-rose-50/60' : 'hover:bg-slate-50'}">
-            <td class="px-4 py-2 font-bold text-slate-800 whitespace-nowrap">${r.coord}</td>
-            <td class="px-4 py-2 text-slate-600 whitespace-nowrap">${r.responsavel}</td>
-            <td class="px-4 py-2 text-center font-bold ${r.fora > 0 ? 'text-rose-600' : 'text-slate-600'}">${r.fora}</td>
-            <td class="px-4 py-2 text-center text-slate-700">${r.dentro}</td>
-            <td class="px-4 py-2 text-center font-bold text-slate-800">${r.total}</td>
-            <td class="px-4 py-2 text-center font-bold ${critico ? 'text-rose-600' : 'text-emerald-600'}">${formatarPctBR(r.indice)}</td>
-            <td class="px-4 py-2 text-center text-slate-500">99,00%</td>
-            <td class="px-4 py-2 text-center">
-              <span class="px-2 py-0.5 rounded font-bold inline-block ${r.pontos < 0 ? 'bg-rose-200 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">
+            <td class="px-3 py-1.5 font-bold text-slate-800 whitespace-nowrap">${r.coord}</td>
+            <td class="px-3 py-1.5 text-slate-600 whitespace-nowrap">${r.responsavel}</td>
+            <td class="px-3 py-1.5 text-center font-bold ${r.fora > 0 ? 'text-rose-600' : 'text-slate-600'}">${r.fora}</td>
+            <td class="px-3 py-1.5 text-center text-slate-700">${r.dentro}</td>
+            <td class="px-3 py-1.5 text-center font-bold text-slate-800">${r.total}</td>
+            <td class="px-3 py-1.5 text-center font-bold ${critico ? 'text-rose-600' : 'text-emerald-600'}">${formatarPctBR(r.indice)}</td>
+            <td class="px-3 py-1.5 text-center text-slate-500">99,00%</td>
+            <td class="px-3 py-1.5 text-center">
+              <span class="px-1.5 py-0.5 rounded font-bold inline-block ${r.pontos < 0 ? 'bg-rose-200 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">
                 ${r.pontos > 0 ? '+' : ''}${r.pontos}
               </span>
             </td>
-            <td class="px-4 py-2 text-center font-bold">${pctPart}%</td>
-            <td class="px-4 py-2 text-right font-bold whitespace-nowrap ${r.valorImpacto < 0 ? 'text-rose-700 bg-rose-100/80' : 'text-slate-600'}">
+            <td class="px-3 py-1.5 text-center font-bold">${pctPart}%</td>
+            <td class="px-3 py-1.5 text-right font-bold whitespace-nowrap ${r.valorImpacto < 0 ? 'text-rose-700 bg-rose-100/80' : 'text-slate-600'}">
               ${formatarMoedaBR(r.valorImpacto)}
             </td>
           </tr>
@@ -800,20 +802,20 @@
 
       document.getElementById('tfootParticipacao').innerHTML = `
         <tr class="bg-slate-200/80 font-extrabold text-slate-900 border-t-2 border-slate-400">
-          <td class="px-4 py-2.5 whitespace-nowrap">TEL SPI (CONSOLIDADO)</td>
-          <td class="px-4 py-2.5 text-slate-600 whitespace-nowrap">Todas Coordenações</td>
-          <td class="px-4 py-2.5 text-center text-rose-700">${totF}</td>
-          <td class="px-4 py-2.5 text-center">${totD}</td>
-          <td class="px-4 py-2.5 text-center">${totG}</td>
-          <td class="px-4 py-2.5 text-center ${indG < 99 ? 'text-rose-700' : 'text-emerald-700'}">${formatarPctBR(indG)}</td>
-          <td class="px-4 py-2.5 text-center">99,00%</td>
-          <td class="px-4 py-2.5 text-center">
-            <span class="px-2 py-0.5 rounded text-white inline-block ${ptsG < 0 ? 'bg-rose-700' : 'bg-emerald-700'}">
+          <td class="px-3 py-1.5 whitespace-nowrap">TEL SPI (CONSOLIDADO)</td>
+          <td class="px-3 py-1.5 text-slate-600 whitespace-nowrap">Todas Coordenações</td>
+          <td class="px-3 py-1.5 text-center text-rose-700">${totF}</td>
+          <td class="px-3 py-1.5 text-center">${totD}</td>
+          <td class="px-3 py-1.5 text-center">${totG}</td>
+          <td class="px-3 py-1.5 text-center ${indG < 99 ? 'text-rose-700' : 'text-emerald-700'}">${formatarPctBR(indG)}</td>
+          <td class="px-3 py-1.5 text-center">99,00%</td>
+          <td class="px-3 py-1.5 text-center">
+            <span class="px-1.5 py-0.5 rounded text-white inline-block ${ptsG < 0 ? 'bg-rose-700' : 'bg-emerald-700'}">
               ${ptsG > 0 ? '+' : ''}${ptsG}
             </span>
           </td>
-          <td class="px-4 py-2.5 text-center">100%</td>
-          <td class="px-4 py-2.5 text-right text-white whitespace-nowrap ${impG < 0 ? 'bg-rose-700' : 'bg-emerald-700'}">
+          <td class="px-3 py-1.5 text-center">100%</td>
+          <td class="px-3 py-1.5 text-right text-white whitespace-nowrap ${impG < 0 ? 'bg-rose-700' : 'bg-emerald-700'}">
             ${formatarMoedaBR(impG)}
           </td>
         </tr>
@@ -826,22 +828,22 @@
         const ok = d.indice >= 99;
         tbodyDDD.innerHTML += `
           <tr class="hover:bg-slate-50">
-            <td class="px-4 py-2 font-bold text-slate-800 whitespace-nowrap">${d.ddd}</td>
-            <td class="px-4 py-2 text-slate-600 whitespace-nowrap">${d.coord}</td>
-            <td class="px-4 py-2 text-center text-emerald-700 font-semibold">${d.dentro}</td>
-            <td class="px-4 py-2 text-center text-rose-600 font-semibold">${d.fora}</td>
-            <td class="px-4 py-2 text-center font-bold">${d.total}</td>
-            <td class="px-4 py-2 text-center font-bold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+            <td class="px-3 py-1.5 font-bold text-slate-800 whitespace-nowrap">${d.ddd}</td>
+            <td class="px-3 py-1.5 text-slate-600 whitespace-nowrap">${d.coord}</td>
+            <td class="px-3 py-1.5 text-center text-emerald-700 font-semibold">${d.dentro}</td>
+            <td class="px-3 py-1.5 text-center text-rose-600 font-semibold">${d.fora}</td>
+            <td class="px-3 py-1.5 text-center font-bold">${d.total}</td>
+            <td class="px-3 py-1.5 text-center font-bold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
               ${formatarPctBR(d.indice)}
             </td>
-            <td class="px-4 py-2 text-center font-bold ${d.pontos < 0 ? 'bg-rose-600 text-white' : 'bg-sky-100 text-sky-900'}">
+            <td class="px-3 py-1.5 text-center font-bold ${d.pontos < 0 ? 'bg-rose-600 text-white' : 'bg-sky-100 text-sky-900'}">
               ${d.pontos > 0 ? '+' : ''}${d.pontos}
             </td>
-            <td class="px-4 py-2 text-right font-bold whitespace-nowrap ${d.valorImpacto < 0 ? 'text-rose-700' : 'text-slate-600'}">
+            <td class="px-3 py-1.5 text-right font-bold whitespace-nowrap ${d.valorImpacto < 0 ? 'text-rose-700' : 'text-slate-600'}">
               ${formatarMoedaBR(d.valorImpacto)}
             </td>
-            <td class="px-4 py-2 text-center whitespace-nowrap">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold inline-block whitespace-nowrap ${ok ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+            <td class="px-3 py-1.5 text-center whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-bold inline-block whitespace-nowrap ${ok ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
                 ${ok ? 'Atingiu meta' : 'Abaixo da meta'}
               </span>
             </td>
@@ -876,22 +878,22 @@
             label: 'Índice (%)',
             data: valoresIndice,
             backgroundColor: coresIndice,
-            borderRadius: 6,
-            maxBarThickness: 46
+            borderRadius: 5,
+            maxBarThickness: 42
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { top: 22 } },
+          layout: { padding: { top: 18 } },
           plugins: {
             legend: { display: false },
             datalabels: {
               anchor: 'end',
               align: 'top',
-              offset: 2,
+              offset: 1,
               color: '#0f172a',
-              font: { weight: 'bold', size: 10 },
+              font: { weight: 'bold', size: 9 },
               formatter: (value) => value.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + '%'
             },
             annotation: {
@@ -908,8 +910,8 @@
             }
           },
           scales: {
-            y: { min: 0, max: 115, ticks: { callback: v => v <= 100 ? v + '%' : '' } },
-            x: { ticks: { font: { weight: 'bold', size: 11 } } }
+            y: { min: 0, max: 115, ticks: { font: { size: 9 }, callback: v => v <= 100 ? v + '%' : '' } },
+            x: { ticks: { font: { weight: 'bold', size: 10 } } }
           }
         }
       });
@@ -926,22 +928,22 @@
             label: 'Impacto (R$)',
             data: valoresFin,
             backgroundColor: coresFin,
-            borderRadius: 6,
-            maxBarThickness: 46
+            borderRadius: 5,
+            maxBarThickness: 42
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { top: 20, bottom: 22 } },
+          layout: { padding: { top: 16, bottom: 18 } },
           plugins: {
             legend: { display: false },
             datalabels: {
               anchor: (ctx) => ctx.dataset.data[ctx.dataIndex] < 0 ? 'start' : 'end',
               align: (ctx) => ctx.dataset.data[ctx.dataIndex] < 0 ? 'bottom' : 'top',
-              offset: 2,
+              offset: 1,
               color: (ctx) => ctx.dataset.data[ctx.dataIndex] < 0 ? '#b91c1c' : '#475569',
-              font: { weight: 'bold', size: 10 },
+              font: { weight: 'bold', size: 9 },
               formatter: (value) => {
                 if (Math.abs(value) < 0.01) return 'R$ -';
                 return '-R$ ' + Math.abs(value).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -964,9 +966,9 @@
             y: {
               suggestedMin: -12000,
               suggestedMax: 2000,
-              ticks: { callback: v => 'R$ ' + v.toLocaleString('pt-BR') }
+              ticks: { font: { size: 9 }, callback: v => 'R$ ' + v.toLocaleString('pt-BR') }
             },
-            x: { ticks: { font: { weight: 'bold', size: 11 } } }
+            x: { ticks: { font: { weight: 'bold', size: 10 } } }
           }
         }
       });
@@ -988,35 +990,35 @@
               data: valoresDentro,
               backgroundColor: '#10b981',
               borderRadius: 4,
-              maxBarThickness: 28
+              maxBarThickness: 26
             },
             {
               label: 'Fora do Prazo',
               data: valoresFora,
               backgroundColor: '#ef4444',
               borderRadius: 4,
-              maxBarThickness: 28
+              maxBarThickness: 26
             }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { top: 20 } },
+          layout: { padding: { top: 14 } },
           plugins: {
-            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } },
+            legend: { position: 'top', labels: { boxWidth: 10, padding: 8, font: { size: 10, weight: 'bold' } } },
             datalabels: {
               anchor: 'end',
               align: 'top',
               offset: 1,
               color: '#0f172a',
-              font: { weight: 'bold', size: 10 },
+              font: { weight: 'bold', size: 9 },
               formatter: (v) => v > 0 ? v : ''
             }
           },
           scales: {
-            y: { beginAtZero: true, grace: '15%' },
-            x: { ticks: { font: { weight: 'bold', size: 11 } } }
+            y: { beginAtZero: true, grace: '15%', ticks: { font: { size: 9 } } },
+            x: { ticks: { font: { weight: 'bold', size: 10 } } }
           }
         }
       });
@@ -1040,67 +1042,100 @@
               label: 'Dentro do Prazo',
               data: pendDentro,
               backgroundColor: '#10b981',
-              maxBarThickness: 40
+              maxBarThickness: 36
             },
             {
               label: 'Vence ≤ 2 dias',
               data: pendAlerta,
               backgroundColor: '#facc15',
-              maxBarThickness: 40
+              maxBarThickness: 36
             },
             {
               label: 'Fora do Prazo',
               data: pendFora,
               backgroundColor: '#ef4444',
               borderRadius: { topLeft: 4, topRight: 4 },
-              maxBarThickness: 40
+              maxBarThickness: 36
             }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { top: 15 } },
+          layout: { padding: { top: 10 } },
           plugins: {
-            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } },
+            legend: { position: 'top', labels: { boxWidth: 10, padding: 8, font: { size: 10, weight: 'bold' } } },
             datalabels: {
               color: '#0f172a',
-              font: { weight: 'bold', size: 10 },
+              font: { weight: 'bold', size: 9 },
               formatter: (v) => v > 0 ? v : ''
             }
           },
           scales: {
-            x: { stacked: true, ticks: { font: { weight: 'bold', size: 11 } } },
-            y: { stacked: true, beginAtZero: true, grace: '15%', ticks: { stepSize: 1 } }
+            x: { stacked: true, ticks: { font: { weight: 'bold', size: 10 } } },
+            y: { stacked: true, beginAtZero: true, grace: '15%', ticks: { stepSize: 1, font: { size: 9 } } }
           }
         }
       });
     }
 
     // =========================================================================
-    // 6. ABA ANALÍTICA
+    // 6. ABA ANALÍTICA + FILTRO CLICÁVEL DE STATUS
     // =========================================================================
+    function filtrarStatusPendencias(status) {
+      filtroStatusPend = status;
+      const botoes = {
+        'TODOS':  'badgeQtdPendentes',
+        'DENTRO': 'badgePendDentro',
+        'ALERTA': 'badgePendAlerta2d',
+        'FORA':   'badgePendFora'
+      };
+
+      Object.entries(botoes).forEach(([chave, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (chave === status) {
+          el.classList.add('ring-2', 'ring-white');
+          el.classList.remove('opacity-85');
+        } else {
+          el.classList.remove('ring-2', 'ring-white');
+          el.classList.add('opacity-85');
+        }
+      });
+
+      renderizarAbaAnalitica();
+    }
+
     function renderizarAbaAnalitica() {
       const filtroDDD = document.getElementById('filtroCoord').value;
 
-      const pendentesFiltrados = filtroDDD === 'TODOS'
+      const pendentesBase = filtroDDD === 'TODOS'
         ? listaPendentes
         : listaPendentes.filter(p => p.ddd === filtroDDD);
 
-      const qtdTotalPend = pendentesFiltrados.length;
-      const qtdForaPend = pendentesFiltrados.filter(p => p.isFora).length;
+      const qtdTotalPend = pendentesBase.length;
+      const qtdForaPend = pendentesBase.filter(p => p.isFora).length;
       const qtdDentroPend = qtdTotalPend - qtdForaPend;
-      const qtdAlerta2d = pendentesFiltrados.filter(p => !p.isFora && p.diasRestNum >= 0 && p.diasRestNum <= 2).length;
+      const qtdAlerta2d = pendentesBase.filter(p => !p.isFora && p.diasRestNum >= 0 && p.diasRestNum <= 2).length;
 
       document.getElementById('badgeQtdPendentes').innerText = `Total Pendentes: ${qtdTotalPend}`;
       document.getElementById('badgePendDentro').innerText = `Dentro do Prazo: ${qtdDentroPend}`;
       document.getElementById('badgePendAlerta2d').innerText = `⚠️ Vence ≤ 2 dias: ${qtdAlerta2d}`;
       document.getElementById('badgePendFora').innerText = `Fora do Prazo: ${qtdForaPend}`;
 
+      // Aplica o filtro de clique nos badges
+      const pendentesFiltrados = pendentesBase.filter(p => {
+        if (filtroStatusPend === 'TODOS') return true;
+        if (filtroStatusPend === 'FORA') return p.isFora;
+        if (filtroStatusPend === 'ALERTA') return !p.isFora && p.diasRestNum >= 0 && p.diasRestNum <= 2;
+        if (filtroStatusPend === 'DENTRO') return !p.isFora;
+        return true;
+      });
+
       const tbodyPendentes = document.getElementById('tbodyPendentes');
 
       if (pendentesFiltrados.length === 0) {
-        tbodyPendentes.innerHTML = `<tr><td colspan="10" class="py-6 text-center text-slate-400 font-medium">Nenhuma solicitação finalizada pendente de abertura de coleta para este filtro.</td></tr>`;
+        tbodyPendentes.innerHTML = `<tr><td colspan="10" class="py-6 text-center text-slate-400 font-medium">Nenhuma solicitação finalizada pendente encontrada para este filtro.</td></tr>`;
       } else {
         tbodyPendentes.innerHTML = pendentesFiltrados.map(p => {
           const alerta2d = !p.isFora && p.diasRestNum >= 0 && p.diasRestNum <= 2;
@@ -1111,16 +1146,16 @@
 
           return `
             <tr class="${rowBg}">
-              <td class="py-2 px-2.5 font-bold text-slate-800 truncate">${p.id}</td>
-              <td class="py-2 px-2 font-medium truncate" title="${p.gmo} (${p.ddd})">${p.gmo} <span class="text-[10px] text-slate-400">(${p.ddd})</span></td>
-              <td class="py-2 px-2 text-slate-600 truncate" title="${p.coordenador}">${p.coordenador}</td>
-              <td class="py-2 px-2 font-mono text-slate-700 truncate">${p.sap}</td>
-              <td class="py-2 px-2 text-slate-600 truncate" title="${p.equip}">${p.equip}</td>
-              <td class="py-2 px-1.5 text-center font-bold">${p.qtd}</td>
-              <td class="py-2 px-2 text-center text-slate-600 truncate" title="${p.dtAbertura}">${p.dtAbertura.split(' ')[0]}</td>
-              <td class="py-2 px-2 text-center text-slate-600 truncate" title="${p.dtLimite}">${p.dtLimite.split(' ')[0]}</td>
-              <td class="py-2 px-1.5 text-center font-bold ${p.isFora ? 'text-rose-600' : (alerta2d ? 'text-amber-700' : 'text-emerald-700')}">${p.diasRestStr}</td>
-              <td class="py-2 px-2 text-center">
+              <td class="py-1.5 px-2 font-bold text-slate-800 truncate">${p.id}</td>
+              <td class="py-1.5 px-2 font-medium truncate" title="${p.gmo} (${p.ddd})">${p.gmo} <span class="text-[10px] text-slate-400">(${p.ddd})</span></td>
+              <td class="py-1.5 px-2 text-slate-600 truncate" title="${p.coordenador}">${p.coordenador}</td>
+              <td class="py-1.5 px-2 font-mono text-slate-700 truncate">${p.sap}</td>
+              <td class="py-1.5 px-2 text-slate-600 truncate" title="${p.equip}">${p.equip}</td>
+              <td class="py-1.5 px-1 text-center font-bold">${p.qtd}</td>
+              <td class="py-1.5 px-1.5 text-center text-slate-600 truncate" title="${p.dtAbertura}">${p.dtAbertura.split(' ')[0]}</td>
+              <td class="py-1.5 px-1.5 text-center text-slate-600 truncate" title="${p.dtLimite}">${p.dtLimite.split(' ')[0]}</td>
+              <td class="py-1.5 px-1 text-center font-bold ${p.isFora ? 'text-rose-600' : (alerta2d ? 'text-amber-700' : 'text-emerald-700')}">${p.diasRestStr}</td>
+              <td class="py-1.5 px-1.5 text-center">
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-bold inline-block whitespace-nowrap ${badgeClass}">
                   ${p.situacao}
                 </span>
@@ -1147,9 +1182,9 @@
 
       document.getElementById('tbodyRegua').innerHTML = faixas.map(f => `
         <tr class="${f.pts === 5 ? 'bg-emerald-50 text-emerald-800' : (f.pts < 0 ? 'bg-amber-50/40' : '')}">
-          <td class="py-1.5 px-3">${f.desc}</td>
-          <td class="py-1.5 px-3 font-bold ${f.pts < 0 ? 'text-rose-600' : 'text-emerald-700'}">${f.pts > 0 ? '+' : ''}${f.pts}</td>
-          <td class="py-1.5 px-3 text-slate-500">${(f.pts * 0.03).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}%</td>
+          <td class="py-1 px-2">${f.desc}</td>
+          <td class="py-1 px-2 font-bold ${f.pts < 0 ? 'text-rose-600' : 'text-emerald-700'}">${f.pts > 0 ? '+' : ''}${f.pts}</td>
+          <td class="py-1 px-2 text-slate-500">${(f.pts * 0.03).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}%</td>
         </tr>
       `).join('');
 
@@ -1165,14 +1200,14 @@
       } else {
         tbodyOfensores.innerHTML = ofensoresFiltrados.map(o => `
           <tr class="hover:bg-rose-50/50">
-            <td class="py-2 px-1.5 font-bold text-slate-800 truncate" title="${o.id}">${o.id}</td>
-            <td class="py-2 px-1.5 font-medium truncate" title="${o.gmo} (${o.ddd})">${o.gmo} <span class="text-[9px] text-slate-400">(${o.ddd})</span></td>
-            <td class="py-2 px-1.5 font-semibold text-slate-700 truncate" title="${o.coord}">${o.coord}</td>
-            <td class="py-2 px-1.5 font-mono text-slate-700 truncate" title="${o.sap}">${o.sap}</td>
-            <td class="py-2 px-1.5 font-mono text-slate-600 truncate" title="${o.idColeta}">${o.idColeta}</td>
-            <td class="py-2 px-1 text-center font-bold text-rose-700">${o.qtd}</td>
-            <td class="py-2 px-1 text-center text-slate-600 truncate" title="${o.dtLimite}">${o.dtLimite.split(' ')[0]}</td>
-            <td class="py-2 px-1.5 text-center">
+            <td class="py-1.5 px-1.5 font-bold text-slate-800 truncate" title="${o.id}">${o.id}</td>
+            <td class="py-1.5 px-1.5 font-medium truncate" title="${o.gmo} (${o.ddd})">${o.gmo} <span class="text-[9px] text-slate-400">(${o.ddd})</span></td>
+            <td class="py-1.5 px-1.5 font-semibold text-slate-700 truncate" title="${o.coord}">${o.coord}</td>
+            <td class="py-1.5 px-1.5 font-mono text-slate-700 truncate" title="${o.sap}">${o.sap}</td>
+            <td class="py-1.5 px-1.5 font-mono text-slate-600 truncate" title="${o.idColeta}">${o.idColeta}</td>
+            <td class="py-1.5 px-1 text-center font-bold text-rose-700">${o.qtd}</td>
+            <td class="py-1.5 px-1 text-center text-slate-600 truncate" title="${o.dtLimite}">${o.dtLimite.split(' ')[0]}</td>
+            <td class="py-1.5 px-1.5 text-center">
               <span class="bg-rose-100 text-rose-800 border border-rose-200 font-bold px-1.5 py-0.5 rounded text-[9px] inline-block truncate max-w-full" title="${o.situacao}">
                 ${o.situacao}
               </span>
@@ -1183,7 +1218,7 @@
     }
 
     // =========================================================================
-    // 7. UTILITÁRIOS E EXPORTAÇÃO EXCEL (.XLSX) COM GRÁFICOS + ABA ANALÍTICO
+    // 7. UTILITÁRIOS E EXPORTAÇÃO EXCEL (.XLSX) COM TÍTULOS NOS GRÁFICOS
     // =========================================================================
     function alternarAba(aba) {
       const viewGeral = document.getElementById('viewGeral');
@@ -1194,13 +1229,13 @@
       if (aba === 'geral') {
         viewGeral.classList.remove('hidden');
         viewAnalitico.classList.add('hidden');
-        tabGeral.className = 'bg-[#0b132b] text-white text-xs font-bold px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 shadow-sm';
-        tabAnalitico.className = 'bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 transition';
+        tabGeral.className = 'bg-[#0b132b] text-white text-[11px] font-bold px-3 py-1 rounded-md flex items-center gap-1.5 shadow-sm';
+        tabAnalitico.className = 'bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md flex items-center gap-1.5 transition';
       } else {
         viewGeral.classList.add('hidden');
         viewAnalitico.classList.remove('hidden');
-        tabAnalitico.className = 'bg-[#0b132b] text-white text-xs font-bold px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 shadow-sm';
-        tabGeral.className = 'bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 transition';
+        tabAnalitico.className = 'bg-[#0b132b] text-white text-[11px] font-bold px-3 py-1 rounded-md flex items-center gap-1.5 shadow-sm';
+        tabGeral.className = 'bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md flex items-center gap-1.5 transition';
       }
     }
 
@@ -1215,7 +1250,7 @@
         workbook.creator = 'Portal Sobressalentes VIVO';
 
         // -------------------------------------------------------------------
-        // ABA 1: RESUMO (Tabela + Imagens dos Gráficos)
+        // ABA 1: RESUMO (Tabela + Imagens dos Gráficos COM TÍTULOS)
         // -------------------------------------------------------------------
         const wsResumo = workbook.addWorksheet('Resumo');
         wsResumo.columns = [
@@ -1228,7 +1263,6 @@
           { header: 'Pontuação', key: 'pts', width: 12 }
         ];
 
-        // Estilo do cabeçalho
         wsResumo.getRow(1).eachCell(cell => {
           cell.font = { bold: true, color: { argb: 'FFFFFFFF' } };
           cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0B132B' } };
@@ -1251,25 +1285,59 @@
           row.getCell(6).numFmt = '0.00%';
         });
 
-        // Inserir imagens dos 4 gráficos
+        // Inserir imagens dos 4 gráficos COM título e subtítulo idênticos ao portal
         const graficos = [
-          { id: 'chartIndiceDDD', col: 0, row: 11, width: 520, height: 260 },
-          { id: 'chartParticipacaoDDD', col: 7, row: 11, width: 520, height: 260 },
-          { id: 'chartDentroForaDDD', col: 0, row: 25, width: 520, height: 260 },
-          { id: 'chartPendenciasDDD', col: 7, row: 25, width: 520, height: 260 }
+          {
+            id: 'chartIndiceDDD',
+            title: 'Índice Sobressalente por DDD (Meta 99%)',
+            subtitle: 'Percentual de unidades finalizadas com coleta aberta no prazo',
+            col: 0, row: 11, width: 520, height: 290
+          },
+          {
+            id: 'chartParticipacaoDDD',
+            title: 'Participação Financeira por DDD (R$)',
+            subtitle: 'Rateio proporcional do impacto financeiro por DDD (Meta R$ 0,00)',
+            col: 7, row: 11, width: 520, height: 290
+          },
+          {
+            id: 'chartDentroForaDDD',
+            title: 'Quantidade Dentro x Fora do Prazo por DDD',
+            subtitle: 'Comparativo em colunas agrupadas do volume finalizado no SLA e em atraso',
+            col: 0, row: 27, width: 520, height: 290
+          },
+          {
+            id: 'chartPendenciasDDD',
+            title: 'Quantidade de Pendências por DDD',
+            subtitle: 'Solicitações finalizadas pendentes de abertura de coleta',
+            col: 7, row: 27, width: 520, height: 290
+          }
         ];
 
+        const headerHeight = 52;
         for (const g of graficos) {
           const canvas = document.getElementById(g.id);
           if (canvas) {
-            // Fundo branco para não ficar transparente no Excel
             const tempCanvas = document.createElement('canvas');
             tempCanvas.width = canvas.width;
-            tempCanvas.height = canvas.height;
+            tempCanvas.height = canvas.height + headerHeight;
             const tctx = tempCanvas.getContext('2d');
+
+            // Fundo branco + borda leve
             tctx.fillStyle = '#FFFFFF';
             tctx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
-            tctx.drawImage(canvas, 0, 0);
+
+            // Título
+            tctx.fillStyle = '#1e293b';
+            tctx.font = 'bold 16px Inter, Arial, sans-serif';
+            tctx.fillText(g.title, 14, 24);
+
+            // Subtítulo
+            tctx.fillStyle = '#64748b';
+            tctx.font = '12px Inter, Arial, sans-serif';
+            tctx.fillText(g.subtitle, 14, 42);
+
+            // Gráfico abaixo do cabeçalho
+            tctx.drawImage(canvas, 0, headerHeight);
 
             const base64 = tempCanvas.toDataURL('image/png');
             const imageId = workbook.addImage({ base64: base64, extension: 'png' });
@@ -1290,7 +1358,6 @@
           { width: 10 }, { width: 18 }
         ];
 
-        // Seção 1: Pendentes
         const titlePend = wsAnalitico.addRow(['SOLICITAÇÕES PENDENTES DE ABERTURA DE COLETA']);
         titlePend.font = { bold: true, size: 12, color: { argb: 'FFFFFFFF' } };
         wsAnalitico.mergeCells(`A${titlePend.number}:J${titlePend.number}`);
@@ -1313,9 +1380,8 @@
           ]);
         });
 
-        wsAnalitico.addRow([]); // Linha em branco
+        wsAnalitico.addRow([]);
 
-        // Seção 2: Ofensores
         const titleOf = wsAnalitico.addRow(['OFENSORES / SOLICITAÇÕES FORA DO PRAZO']);
         titleOf.font = { bold: true, size: 12, color: { argb: 'FFFFFFFF' } };
         wsAnalitico.mergeCells(`A${titleOf.number}:H${titleOf.number}`);
@@ -1337,7 +1403,6 @@
           ]);
         });
 
-        // Download do arquivo .xlsx
         const buffer = await workbook.xlsx.writeBuffer();
         const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
         const link = document.createElement('a');
